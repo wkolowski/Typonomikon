@@ -1,6 +1,6 @@
 (** * BC2a: Konstruktywny rachunek kwantyfikatorów [TODO] *)
 
-From Typonomikon Require Export BC1b.
+From Typonomikon Require Export Inne spójniki.
 
 (** * Predykaty i relacje (TODO) *)
 

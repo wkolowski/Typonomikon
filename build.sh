@@ -11,16 +11,18 @@ rm makefile makefile.conf
 
 # Zbuduj wersję HTML.
 
-# coqdoc book/*v --html -d docs generuje pliki .html z plików .v i umieszcza je w folderze docs/
+# --files-from <(tac assets/chapters.txt) bierze listę plików źródłowych .v z pliku, w odwrotnej kolejności (którą coqdoc potem znowu odwraca...)
+# -- -d docs umieszcza pliki wyjściowe w folderze docs/
+# -- --html generuje wyjście w formacie HTML
 # --with-footer assets/footer.html dodaje stopkę, która jest pusta
-# --with-header assets/header.html dodaje nagłówek, w którym są szpiegujące analitiksy z Google'a
+# --with-header assets/header.html dodaje nagłówek
 # --no-lib-name --lib-subtitles robi ładniejszy format tytułu dla każdego rozdziału
 # --parse-comments odpowiada za to, że komentarze postaci (* ===> cośtam *) normalnie się wyświetlają
 # --no-index pozbywa się indeksu (czyli spisu identyfikatorów, definicji, twierdzeń etc.)
 # --toc --toc-depth 2 robi spis treści o głębokości 2
 # Update 2017-02-17: opcja --utf8 została wywalona, dzięki czemu "->" wyświetla się teraz jako "->", a nie jako "→", jak poprzednio.
 # TODO: zmniejszyć --toc-depth do 1 (w swoim czasie rzecz jasna)
-coqdoc book/*v                                            \
+coqdoc --files-from <(tac assets/chapters.txt)            \
        -d docs                                            \
        --html                                             \
        --with-header assets/header.html                   \

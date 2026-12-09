@@ -1,4 +1,4 @@
-(** * A2: Demo [TODO] *)
+(** * Demo *)
 
 (** Tutaj będzie jakaś prosta demonstracja możliwości Coqa. *)
 

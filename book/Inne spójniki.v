@@ -1,6 +1,6 @@
-(** * BC1b: Inne spójniki? [TODO] *)
+(** * Inne spójniki *)
 
-From Typonomikon Require Export BC1a.
+From Typonomikon Require Export Konstruktywny rachunek zdań.
 
 (** * Różnica między "lub" i "albo" (TODO) *)
 

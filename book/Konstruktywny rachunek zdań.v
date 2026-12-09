@@ -1,4 +1,4 @@
-(** * BC1a: Konstruktywny rachunek zdań [TODO] *)
+(** * Konstruktywny rachunek zdań *)
 
 (* begin hide *)
 (*
