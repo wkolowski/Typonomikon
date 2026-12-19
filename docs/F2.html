@@ -360,9 +360,11 @@ Qed.<br/>
 <span class="comment">(*<br/>
 <span class="comment">(*&nbsp;begin&nbsp;hide&nbsp;*)</span><br/>
 <span class="comment">(*&nbsp;[projections(primitive = no)] *)</span><br/>
-Variant&nbsp;SubstreamF&nbsp;{A&nbsp;:&nbsp;Type}&nbsp;(F&nbsp;:&nbsp;Stream&nbsp;A&nbsp;-&gt;&nbsp;Stream&nbsp;A&nbsp;-&gt;&nbsp;Prop)&nbsp;(s1&nbsp;s2&nbsp;:&nbsp;Stream&nbsp;A)&nbsp;:&nbsp;Prop&nbsp;:=<br/>
+Variant&nbsp;SubstreamF<br/>
+&nbsp;&nbsp;{A&nbsp;:&nbsp;Type}&nbsp;(F&nbsp;:&nbsp;Stream&nbsp;A&nbsp;-&gt;&nbsp;Stream&nbsp;A&nbsp;-&gt;&nbsp;Prop)&nbsp;(s1&nbsp;s2&nbsp;:&nbsp;Stream&nbsp;A)&nbsp;:&nbsp;Prop&nbsp;:=<br/>
 |&nbsp;MkSubstreamF&nbsp;:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;forall&nbsp;n&nbsp;:&nbsp;nat,&nbsp;hd&nbsp;s1&nbsp;=&nbsp;nth&nbsp;n&nbsp;s2&nbsp;-&gt;&nbsp;F&nbsp;(tl&nbsp;s1)&nbsp;(drop&nbsp;(S&nbsp;n)&nbsp;s2)&nbsp;-&gt;&nbsp;SubstreamF&nbsp;F&nbsp;s1&nbsp;s2.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;forall&nbsp;n&nbsp;:&nbsp;nat,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hd&nbsp;s1&nbsp;=&nbsp;nth&nbsp;n&nbsp;s2&nbsp;-&gt;&nbsp;F&nbsp;(tl&nbsp;s1)&nbsp;(drop&nbsp;(S&nbsp;n)&nbsp;s2)&nbsp;-&gt;&nbsp;SubstreamF&nbsp;F&nbsp;s1&nbsp;s2.<br/>
 <span class="comment">(*<br/>
 {<br/>
 &nbsp;&nbsp;pos&nbsp;:&nbsp;nat;<br/>

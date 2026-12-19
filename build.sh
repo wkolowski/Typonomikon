@@ -11,6 +11,9 @@ rm makefile makefile.conf
 
 # Zbuduj wersję HTML.
 
+rm -rf docs/
+mkdir docs/
+
 # --files-from <(tac assets/chapters.txt) bierze listę plików źródłowych .v z pliku, w odwrotnej kolejności (którą coqdoc potem znowu odwraca...)
 # -- -d docs umieszcza pliki wyjściowe w folderze docs/
 # -- --html generuje wyjście w formacie HTML
@@ -38,6 +41,9 @@ cp assets/*css assets/*js assets/*jpg assets/index.html docs/
 
 # Zbuduj wersję PDF.
 
+rm -rf tex/
+mkdir tex/
+
 # TODO: lambda, eta, i gamma się nie wyświetlają.
 # TODO: symbol pierwiastka kwadratowego źle się wyświetla.
 
@@ -56,21 +62,22 @@ latexmk assets/cover.tex -pdf -outdir=tex/                \
 # -p dodaje do latexowej preambuły linijki ustawiające język polski i naprawiające błędy związane z Unicode
 # Co więcej, -p dodaje pakiet pdfpages, który jest używany do zrobienia strony tytułowej. Całość jest trochę
 # zhakowana, bo -p dodaje też na początku dodatkowe \begin{document}, przez co są 2. Ale działa!
-coqdoc book/*v --latex -o tex/Książka.tex                 \
-       --inputenc utf8                                    \
-       --no-lib-name --lib-subtitles                      \
-       --parse-comments                                   \
-       --no-index                                         \
-       --toc --toc-depth 2                                \
-       -p "\usepackage[greek, polish]{babel}"             \
-       -p "\usepackage{textgreek}"                        \
-       -p "\usepackage{pdfpages}"                         \
-       -p "\DeclareUnicodeCharacter{221A}{\sqrt{}}"       \
-       -p "\DeclareUnicodeCharacter{2208}{\in}"           \
-       -p "\DeclareUnicodeCharacter{2261}{\equiv}"        \
-       -p "\DeclareUnicodeCharacter{03BF}{\omicron}"      \
-       -p "\begin{document}"                              \
-       -p "\includepdf{tex/cover.pdf}"
+coqdoc --files-from <(tac assets/chapters.txt)                        \
+       --latex -o tex/Książka.tex                                     \
+       --inputenc utf8                                                \
+       --no-lib-name --lib-subtitles                                  \
+       --parse-comments                                               \
+       --no-index                                                     \
+       --toc --toc-depth 2                                            \
+       -p "\usepackage[greek, polish]{babel}"                         \
+       -p "\usepackage{textgreek}"                                    \
+       -p "\usepackage{pdfpages}"                                     \
+       -p "\usepackage{underscore}"                                   \
+       -p "\DeclareUnicodeCharacter{03BF}{\textomikron}"              \
+       -p "\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}"        \
+       -p "\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}"          \
+       -p "\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}"       \
+       -p "\AddToHook{begindocument/end}{\includepdf{tex/cover.pdf}}"
 
 # Skompiluj źródła .tex książki do PDF i umieść w tex/. Opcje:
 # -interaction=nonstopmode ustawia przetwarzanie w batch mode

@@ -720,7 +720,8 @@ end.
 Compute takeWhile (fun x => Nat.leb x 3) example.
 
 (* Need to compute lcm somewhere.
-Fixpoint zipWith {A B C : Type} (f : A -> B -> C) (ta : CBin A V) (tb : CBin B V) : CBin C V :=
+Fixpoint zipWith
+  {A B C : Type} (f : A -> B -> C) (ta : CBin A V) (tb : CBin B V) : CBin C V :=
 match ta, tb with
 | Var va, Var vn => V
  *)

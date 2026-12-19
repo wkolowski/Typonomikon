@@ -421,11 +421,13 @@ match t with
 end.
 
 (*
-Fixpoint zipWith {A B C : Type} (f : A -> B -> C) (ta : PTree A) (tb : PTree B) : PTree C :=
+Fixpoint zipWith
+  {A B C : Type} (f : A -> B -> C) (ta : PTree A) (tb : PTree B) : PTree C :=
 match ta, tb with
 | L x, L y => L (f x y)
 | _, L x => L x
-| Layer a ta', Layer b tb' => Layer (f a b) (zipWith (fun '(al, ar) '(bl, br) => (f al bl, f ar br)) ta' tb')
+| Layer a ta', Layer b tb' =>
+    Layer (f a b) (zipWith (fun '(al, ar) '(bl, br) => (f al bl, f ar br)) ta' tb')
 end.
 *)
 
@@ -566,10 +568,11 @@ Inductive PTree' {A : Type} (P : A -> Type) : PTree A -> Type :=
 
 Fixpoint PTree_ind_deep
   (P : forall (A : Type) (Q : A -> Type), PTree A -> Type)
-  (empty : forall (A : Type) (Q : A -> Type),
-             P A Q L x)
-  (layer : forall (A : Type) (Q : A -> Type) (x : A) (t : PTree (A * A)),
-             Q x -> P (prod A A) (fun '(x, y) => prod (Q x) (Q y)) t -> P A Q (Layer x t))
+  (empty :
+    forall (A : Type) (Q : A -> Type), P A Q L x)
+  (layer :
+    forall (A : Type) (Q : A -> Type) (x : A) (t : PTree (A * A)),
+      Q x -> P (prod A A) (fun '(x, y) => prod (Q x) (Q y)) t -> P A Q (Layer x t))
   {A : Type} (Q : A -> Type)
   {t : PTree A} (t' : PTree' Q t) {struct t'} : P A Q t.
 Proof.

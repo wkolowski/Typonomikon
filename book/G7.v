@@ -590,8 +590,10 @@ Proof.
       apply CH.
     {
       constructor; cbn.
-        rewrite head_aux, toStream'_eq. cbn. destruct (aux (gsp (hd s)) (tl s)), p; cbn. reflexivity.
-        rewrite tail_aux, toStream'_eq. cbn. destruct (aux (gsp (hd s)) (tl s)), p; cbn. apply CH.
+        rewrite head_aux, toStream'_eq; cbn.
+          destruct (aux (gsp (hd s)) (tl s)), p; cbn. reflexivity.
+        rewrite tail_aux, toStream'_eq; cbn.
+          destruct (aux (gsp (hd s)) (tl s)), p; cbn. apply CH.
     }
 Qed.
 
@@ -881,7 +883,8 @@ Proof.
 Abort.
 
 (*
-Fixpoint whnf {A B : Type} (sp1 : SP A B) (sp2 : SPX X B C) : C * (SP A B * SP B C) :=
+Fixpoint whnf
+  {A B : Type} (sp1 : SP A B) (sp2 : SPX X B C) : C * (SP A B * SP B C) :=
 match sp2 with
 | PutX h t  => (h, (t, sp2))
 | GetX sp2' => whnf (tail sp1) (sp2' (head sp1))

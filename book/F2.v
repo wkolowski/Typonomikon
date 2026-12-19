@@ -646,9 +646,11 @@ Qed.
 (*
 (* begin hide *)
 (* #[projections(primitive = no)] *)
-Variant SubstreamF {A : Type} (F : Stream A -> Stream A -> Prop) (s1 s2 : Stream A) : Prop :=
+Variant SubstreamF
+  {A : Type} (F : Stream A -> Stream A -> Prop) (s1 s2 : Stream A) : Prop :=
 | MkSubstreamF :
-    forall n : nat, hd s1 = nth n s2 -> F (tl s1) (drop (S n) s2) -> SubstreamF F s1 s2.
+    forall n : nat,
+      hd s1 = nth n s2 -> F (tl s1) (drop (S n) s2) -> SubstreamF F s1 s2.
 (*
 {
   pos : nat;

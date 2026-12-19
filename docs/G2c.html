@@ -513,11 +513,13 @@ Parameter&nbsp;unzipWith&nbsp;:<br/>
 
 <br/>
 <span class="comment">(*<br/>
-Fixpoint&nbsp;zipWith&nbsp;{A&nbsp;B&nbsp;C&nbsp;:&nbsp;Type}&nbsp;(f&nbsp;:&nbsp;A&nbsp;-&gt;&nbsp;B&nbsp;-&gt;&nbsp;C)&nbsp;(ta&nbsp;:&nbsp;PTree&nbsp;A)&nbsp;(tb&nbsp;:&nbsp;PTree&nbsp;B)&nbsp;:&nbsp;PTree&nbsp;C&nbsp;:=<br/>
+Fixpoint&nbsp;zipWith<br/>
+&nbsp;&nbsp;{A&nbsp;B&nbsp;C&nbsp;:&nbsp;Type}&nbsp;(f&nbsp;:&nbsp;A&nbsp;-&gt;&nbsp;B&nbsp;-&gt;&nbsp;C)&nbsp;(ta&nbsp;:&nbsp;PTree&nbsp;A)&nbsp;(tb&nbsp;:&nbsp;PTree&nbsp;B)&nbsp;:&nbsp;PTree&nbsp;C&nbsp;:=<br/>
 match&nbsp;ta,&nbsp;tb&nbsp;with<br/>
 |&nbsp;L&nbsp;x,&nbsp;L&nbsp;y&nbsp;=&gt;&nbsp;L&nbsp;(f&nbsp;x&nbsp;y)<br/>
 |&nbsp;_,&nbsp;L&nbsp;x&nbsp;=&gt;&nbsp;L&nbsp;x<br/>
-|&nbsp;Layer&nbsp;a&nbsp;ta',&nbsp;Layer&nbsp;b&nbsp;tb'&nbsp;=&gt;&nbsp;Layer&nbsp;(f&nbsp;a&nbsp;b)&nbsp;(zipWith&nbsp;(fun&nbsp;'(al,&nbsp;ar)&nbsp;'(bl,&nbsp;br)&nbsp;=&gt;&nbsp;(f&nbsp;al&nbsp;bl,&nbsp;f&nbsp;ar&nbsp;br))&nbsp;ta'&nbsp;tb')<br/>
+|&nbsp;Layer&nbsp;a&nbsp;ta',&nbsp;Layer&nbsp;b&nbsp;tb'&nbsp;=&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Layer&nbsp;(f&nbsp;a&nbsp;b)&nbsp;(zipWith&nbsp;(fun&nbsp;'(al,&nbsp;ar)&nbsp;'(bl,&nbsp;br)&nbsp;=&gt;&nbsp;(f&nbsp;al&nbsp;bl,&nbsp;f&nbsp;ar&nbsp;br))&nbsp;ta'&nbsp;tb')<br/>
 end.<br/>
 *)</span><br/>
 
@@ -669,10 +671,11 @@ Inductive&nbsp;PTree'&nbsp;{A&nbsp;:&nbsp;Type}&nbsp;(P&nbsp;:&nbsp;A&nbsp;-&gt;
 <br/>
 Fixpoint&nbsp;PTree_ind_deep<br/>
 &nbsp;&nbsp;(P&nbsp;:&nbsp;forall&nbsp;(A&nbsp;:&nbsp;Type)&nbsp;(Q&nbsp;:&nbsp;A&nbsp;-&gt;&nbsp;Type),&nbsp;PTree&nbsp;A&nbsp;-&gt;&nbsp;Type)<br/>
-&nbsp;&nbsp;(empty&nbsp;:&nbsp;forall&nbsp;(A&nbsp;:&nbsp;Type)&nbsp;(Q&nbsp;:&nbsp;A&nbsp;-&gt;&nbsp;Type),<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;P&nbsp;A&nbsp;Q&nbsp;L&nbsp;x)<br/>
-&nbsp;&nbsp;(layer&nbsp;:&nbsp;forall&nbsp;(A&nbsp;:&nbsp;Type)&nbsp;(Q&nbsp;:&nbsp;A&nbsp;-&gt;&nbsp;Type)&nbsp;(x&nbsp;:&nbsp;A)&nbsp;(t&nbsp;:&nbsp;PTree&nbsp;(A&nbsp;*&nbsp;A)),<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Q&nbsp;x&nbsp;-&gt;&nbsp;P&nbsp;(prod&nbsp;A&nbsp;A)&nbsp;(fun&nbsp;'(x,&nbsp;y)&nbsp;=&gt;&nbsp;prod&nbsp;(Q&nbsp;x)&nbsp;(Q&nbsp;y))&nbsp;t&nbsp;-&gt;&nbsp;P&nbsp;A&nbsp;Q&nbsp;(Layer&nbsp;x&nbsp;t))<br/>
+&nbsp;&nbsp;(empty&nbsp;:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;forall&nbsp;(A&nbsp;:&nbsp;Type)&nbsp;(Q&nbsp;:&nbsp;A&nbsp;-&gt;&nbsp;Type),&nbsp;P&nbsp;A&nbsp;Q&nbsp;L&nbsp;x)<br/>
+&nbsp;&nbsp;(layer&nbsp;:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;forall&nbsp;(A&nbsp;:&nbsp;Type)&nbsp;(Q&nbsp;:&nbsp;A&nbsp;-&gt;&nbsp;Type)&nbsp;(x&nbsp;:&nbsp;A)&nbsp;(t&nbsp;:&nbsp;PTree&nbsp;(A&nbsp;*&nbsp;A)),<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Q&nbsp;x&nbsp;-&gt;&nbsp;P&nbsp;(prod&nbsp;A&nbsp;A)&nbsp;(fun&nbsp;'(x,&nbsp;y)&nbsp;=&gt;&nbsp;prod&nbsp;(Q&nbsp;x)&nbsp;(Q&nbsp;y))&nbsp;t&nbsp;-&gt;&nbsp;P&nbsp;A&nbsp;Q&nbsp;(Layer&nbsp;x&nbsp;t))<br/>
 &nbsp;&nbsp;{A&nbsp;:&nbsp;Type}&nbsp;(Q&nbsp;:&nbsp;A&nbsp;-&gt;&nbsp;Type)<br/>
 &nbsp;&nbsp;{t&nbsp;:&nbsp;PTree&nbsp;A}&nbsp;(t'&nbsp;:&nbsp;PTree'&nbsp;Q&nbsp;t)&nbsp;{struct&nbsp;t'}&nbsp;:&nbsp;P&nbsp;A&nbsp;Q&nbsp;t.<br/>
 Proof.<br/>

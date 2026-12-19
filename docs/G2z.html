@@ -907,7 +907,8 @@ Technically, this is realized using a nested inductive type. The type
 
 <br/>
 <span class="comment">(*&nbsp;Need&nbsp;to&nbsp;compute&nbsp;lcm&nbsp;somewhere.<br/>
-Fixpoint&nbsp;zipWith&nbsp;{A&nbsp;B&nbsp;C&nbsp;:&nbsp;Type}&nbsp;(f&nbsp;:&nbsp;A&nbsp;-&gt;&nbsp;B&nbsp;-&gt;&nbsp;C)&nbsp;(ta&nbsp;:&nbsp;CBin&nbsp;A&nbsp;V)&nbsp;(tb&nbsp;:&nbsp;CBin&nbsp;B&nbsp;V)&nbsp;:&nbsp;CBin&nbsp;C&nbsp;V&nbsp;:=<br/>
+Fixpoint&nbsp;zipWith<br/>
+&nbsp;&nbsp;{A&nbsp;B&nbsp;C&nbsp;:&nbsp;Type}&nbsp;(f&nbsp;:&nbsp;A&nbsp;-&gt;&nbsp;B&nbsp;-&gt;&nbsp;C)&nbsp;(ta&nbsp;:&nbsp;CBin&nbsp;A&nbsp;V)&nbsp;(tb&nbsp;:&nbsp;CBin&nbsp;B&nbsp;V)&nbsp;:&nbsp;CBin&nbsp;C&nbsp;V&nbsp;:=<br/>
 match&nbsp;ta,&nbsp;tb&nbsp;with<br/>
 |&nbsp;Var&nbsp;va,&nbsp;Var&nbsp;vn&nbsp;=&gt;&nbsp;V<br/>
 &nbsp;*)</span><br/>

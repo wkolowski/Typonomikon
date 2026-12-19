@@ -40,6 +40,7 @@ let
           greek-fontenc
           greek-inputenc
           cbfonts
+          underscore
       ]))
     ];
 

@@ -728,8 +728,10 @@ Proof.<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;apply&nbsp;CH.<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;{<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructor;&nbsp;cbn.<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rewrite&nbsp;head_aux,&nbsp;toStream'_eq.&nbsp;cbn.&nbsp;destruct&nbsp;(aux&nbsp;(gsp&nbsp;(hd&nbsp;s))&nbsp;(tl&nbsp;s)),&nbsp;p;&nbsp;cbn.&nbsp;reflexivity.<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rewrite&nbsp;tail_aux,&nbsp;toStream'_eq.&nbsp;cbn.&nbsp;destruct&nbsp;(aux&nbsp;(gsp&nbsp;(hd&nbsp;s))&nbsp;(tl&nbsp;s)),&nbsp;p;&nbsp;cbn.&nbsp;apply&nbsp;CH.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rewrite&nbsp;head_aux,&nbsp;toStream'_eq;&nbsp;cbn.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;destruct&nbsp;(aux&nbsp;(gsp&nbsp;(hd&nbsp;s))&nbsp;(tl&nbsp;s)),&nbsp;p;&nbsp;cbn.&nbsp;reflexivity.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rewrite&nbsp;tail_aux,&nbsp;toStream'_eq;&nbsp;cbn.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;destruct&nbsp;(aux&nbsp;(gsp&nbsp;(hd&nbsp;s))&nbsp;(tl&nbsp;s)),&nbsp;p;&nbsp;cbn.&nbsp;apply&nbsp;CH.<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;}<br/>
 Qed.<br/>
 <br/>
@@ -1088,7 +1090,8 @@ match&nbsp;sp2&nbsp;with<br/>
 
 <br/>
 <span class="comment">(*<br/>
-Fixpoint&nbsp;whnf&nbsp;{A&nbsp;B&nbsp;:&nbsp;Type}&nbsp;(sp1&nbsp;:&nbsp;SP&nbsp;A&nbsp;B)&nbsp;(sp2&nbsp;:&nbsp;SPX&nbsp;X&nbsp;B&nbsp;C)&nbsp;:&nbsp;C&nbsp;*&nbsp;(SP&nbsp;A&nbsp;B&nbsp;*&nbsp;SP&nbsp;B&nbsp;C)&nbsp;:=<br/>
+Fixpoint&nbsp;whnf<br/>
+&nbsp;&nbsp;{A&nbsp;B&nbsp;:&nbsp;Type}&nbsp;(sp1&nbsp;:&nbsp;SP&nbsp;A&nbsp;B)&nbsp;(sp2&nbsp;:&nbsp;SPX&nbsp;X&nbsp;B&nbsp;C)&nbsp;:&nbsp;C&nbsp;*&nbsp;(SP&nbsp;A&nbsp;B&nbsp;*&nbsp;SP&nbsp;B&nbsp;C)&nbsp;:=<br/>
 match&nbsp;sp2&nbsp;with<br/>
 |&nbsp;PutX&nbsp;h&nbsp;t&nbsp;&nbsp;=&gt;&nbsp;(h,&nbsp;(t,&nbsp;sp2))<br/>
 |&nbsp;GetX&nbsp;sp2'&nbsp;=&gt;&nbsp;whnf&nbsp;(tail&nbsp;sp1)&nbsp;(sp2'&nbsp;(head&nbsp;sp1))<br/>
