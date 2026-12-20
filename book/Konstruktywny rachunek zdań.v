@@ -589,6 +589,10 @@ Qed.
 
 (** **** Ćwiczenie ([ex_contradictione]) *)
 
+(**
+  Udowodnij poniższe twierdzenie.
+*)
+
 Lemma ex_contradictione : (P /\ ~ P) -> Q.
 (* begin hide *)
 Proof.

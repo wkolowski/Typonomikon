@@ -1,0 +1,45 @@
+% Kolorowanie składni takie jak w CoqIDE 8.20 (coq.lang, coq_style.xml).
+\usepackage{xcolor}
+\definecolor{ideDecl}{HTML}{FF4500}
+\definecolor{ideCmd}{HTML}{9400D3}
+\definecolor{ideTerm}{HTML}{006400}
+\definecolor{ideSort}{HTML}{008080}
+\definecolor{ideComment}{HTML}{A52A2A}
+\definecolor{ideName}{HTML}{000080}
+
+\makeatletter
+\newcommand{\ideGroup}[2]{%
+  \@for\ideWord:=#2\do{%
+    \expandafter\def\csname ide@\expandafter\detokenize\expandafter{\ideWord}\endcsname{#1}}}
+\ideGroup{ideDecl}{Definition,Let,Example,SubClass,Fixpoint,CoFixpoint,Function,Conjecture,Inductive,CoInductive,Variant,Record,Structure,Ltac,Instance,Class,Coercion,Universe,Hypothesis,Hypotheses,Axiom,Axioms,Variable,Variables,Parameter,Parameters,Context,Theorem,Lemma,Fact,Remark,Corollary,Proposition,Property,Goal}
+\ideGroup{ideTerm}{forall,fun,match,fix,cofix,with,for,end,as,let,in,if,then,else,return,\ensuremath{\forall}}
+\ideGroup{ideSort}{Prop,Set,Type}
+% Rozpoznaj nazwę bezpośrednio po deklaracji, zachowując spację.
+\ExplSyntaxOn
+\cs_new_protected:Npn \ideNameAfterDecl {
+  \peek_meaning_remove:NTF \c_space_token
+    { \space \peek_meaning_remove:NT \coqdocvar { \ideDeclaredName } }
+    { \peek_meaning_remove:NT \coqdocvar { \ideDeclaredName } }
+}
+\cs_new_protected:Npn \ideDeclaredName #1
+  { \textcolor{ideName}{\coqdocvar{#1}} }
+\ExplSyntaxOff
+\protected\def\ideToken#1#2{%
+  \begingroup
+  \ifcsname ide@\detokenize{#2}\endcsname
+    \edef\ideColor{\csname ide@\detokenize{#2}\endcsname}%
+  \else
+    \def\ideColor{#1}%
+  \fi
+  \textcolor{\ideColor}{\texttt{#2}}%
+  \def\ideDeclColor{ideDecl}%
+  \def\ideGoal{Goal}\def\ideCurrent{#2}%
+  \def\ideNext{}%
+  \ifx\ideColor\ideDeclColor
+    \ifx\ideCurrent\ideGoal\else\def\ideNext{\ideNameAfterDecl}\fi
+  \fi
+  \expandafter\endgroup\ideNext}
+\renewcommand{\coqdockw}[1]{\ideToken{ideCmd}{#1}}
+\renewcommand{\coqdoctac}[1]{\ideToken{black}{#1}}
+\AddToHook{env/coqdoccomment/begin}{\color{ideComment}}
+\makeatother
