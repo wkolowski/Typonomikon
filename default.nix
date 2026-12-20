@@ -41,6 +41,7 @@ let
           greek-inputenc
           cbfonts
           underscore
+          geometry
       ]))
     ];
 

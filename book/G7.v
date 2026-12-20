@@ -599,14 +599,16 @@ Qed.
 
 (** Composition of stream processors. *)
 
-(* Fixpoint whnf {A B : Type} (g : SP' B C) (i : SP A B) : C * (SP B C * SP A B) :=
+(* Fixpoint whnf
+  {A B : Type} (g : SP' B C) (i : SP A B) : C * (SP B C * SP A B) :=
 match g with
 | In (PutX h t) => (h, (t, i))
 | In (GetX g')  => whnf (g' (hd s)) (tl s)
 end.
  *)
 
-Definition comp {X Y A B C : Type} (f : SPXY X Y A B) (g : SPXY X Y B C) : SPXY X Y A C.
+Definition comp
+  {X Y A B C : Type} (f : SPXY X Y A B) (g : SPXY X Y B C) : SPXY X Y A C.
 Proof.
   destruct g as [hc tc | g'].
     refine (PutX hc tc).
@@ -623,7 +625,8 @@ Proof.
   destruct g as [[hc tc | g']].
     refine (In (PutX hc _)). destruct f as [[hb tb | f']].
       admit.
-      constructor. apply GetX. intro a. refine (compI _ _ _ (f' a) _). apply (compI _ B _).
+      constructor. apply GetX. intro a.
+        refine (compI _ _ _ (f' a) _). apply (compI _ B _).
 Abort.
 
 CoFixpoint compSP {A B C : Type} (f : SP A B) (g : SP B C) : SP A C.

@@ -1250,7 +1250,7 @@ match l with
 end.
 
 Compute weirder [1; 2; 3; 4; 5].
-(* ===> = [2; 3; 1; 4; 5] : list nat *)
+(* ===> = [[2; 3; 1; 4; 5]] : list nat *)
 
 Compute iter weirder 3 [1; 2; 3; 4; 5].
 (* ===> = [1; 2; 3; 4; 5] : list nat *)

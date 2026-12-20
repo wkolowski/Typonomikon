@@ -737,14 +737,16 @@ Qed.<br/>
 <br/>
 <span class="comment">(**&nbsp;Composition&nbsp;of&nbsp;stream&nbsp;processors.&nbsp;*)</span><br/>
 <br/>
-<span class="comment">(*&nbsp;Fixpoint&nbsp;whnf&nbsp;{A&nbsp;B&nbsp;:&nbsp;Type}&nbsp;(g&nbsp;:&nbsp;SP'&nbsp;B&nbsp;C)&nbsp;(i&nbsp;:&nbsp;SP&nbsp;A&nbsp;B)&nbsp;:&nbsp;C&nbsp;*&nbsp;(SP&nbsp;B&nbsp;C&nbsp;*&nbsp;SP&nbsp;A&nbsp;B)&nbsp;:=<br/>
+<span class="comment">(*&nbsp;Fixpoint&nbsp;whnf<br/>
+&nbsp;&nbsp;{A&nbsp;B&nbsp;:&nbsp;Type}&nbsp;(g&nbsp;:&nbsp;SP'&nbsp;B&nbsp;C)&nbsp;(i&nbsp;:&nbsp;SP&nbsp;A&nbsp;B)&nbsp;:&nbsp;C&nbsp;*&nbsp;(SP&nbsp;B&nbsp;C&nbsp;*&nbsp;SP&nbsp;A&nbsp;B)&nbsp;:=<br/>
 match&nbsp;g&nbsp;with<br/>
 |&nbsp;In&nbsp;(PutX&nbsp;h&nbsp;t)&nbsp;=&gt;&nbsp;(h,&nbsp;(t,&nbsp;i))<br/>
 |&nbsp;In&nbsp;(GetX&nbsp;g')&nbsp;&nbsp;=&gt;&nbsp;whnf&nbsp;(g'&nbsp;(hd&nbsp;s))&nbsp;(tl&nbsp;s)<br/>
 end.<br/>
 &nbsp;*)</span><br/>
 <br/>
-Definition&nbsp;comp&nbsp;{X&nbsp;Y&nbsp;A&nbsp;B&nbsp;C&nbsp;:&nbsp;Type}&nbsp;(f&nbsp;:&nbsp;SPXY&nbsp;X&nbsp;Y&nbsp;A&nbsp;B)&nbsp;(g&nbsp;:&nbsp;SPXY&nbsp;X&nbsp;Y&nbsp;B&nbsp;C)&nbsp;:&nbsp;SPXY&nbsp;X&nbsp;Y&nbsp;A&nbsp;C.<br/>
+Definition&nbsp;comp<br/>
+&nbsp;&nbsp;{X&nbsp;Y&nbsp;A&nbsp;B&nbsp;C&nbsp;:&nbsp;Type}&nbsp;(f&nbsp;:&nbsp;SPXY&nbsp;X&nbsp;Y&nbsp;A&nbsp;B)&nbsp;(g&nbsp;:&nbsp;SPXY&nbsp;X&nbsp;Y&nbsp;B&nbsp;C)&nbsp;:&nbsp;SPXY&nbsp;X&nbsp;Y&nbsp;A&nbsp;C.<br/>
 Proof.<br/>
 &nbsp;&nbsp;destruct&nbsp;g&nbsp;as&nbsp;<span class="inlinecode"><span class="id" title="var">hc</span></span> <span class="inlinecode"><span class="id" title="var">tc</span></span> <span class="inlinecode">|</span> <span class="inlinecode"><span class="id" title="var">g'</span></span>.<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;refine&nbsp;(PutX&nbsp;hc&nbsp;tc).<br/>
@@ -761,7 +763,8 @@ Proof.<br/>
 &nbsp;&nbsp;destruct&nbsp;g&nbsp;as&nbsp;<span class="inlinecode">[<span class="id" title="var">hc</span></span> <span class="inlinecode"><span class="id" title="var">tc</span></span> <span class="inlinecode">|</span> <span class="inlinecode"><span class="id" title="var">g'</span>]</span>.<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;refine&nbsp;(In&nbsp;(PutX&nbsp;hc&nbsp;_)).&nbsp;destruct&nbsp;f&nbsp;as&nbsp;<span class="inlinecode">[<span class="id" title="var">hb</span></span> <span class="inlinecode"><span class="id" title="var">tb</span></span> <span class="inlinecode">|</span> <span class="inlinecode"><span class="id" title="var">f'</span>]</span>.<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;admit.<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructor.&nbsp;apply&nbsp;GetX.&nbsp;intro&nbsp;a.&nbsp;refine&nbsp;(compI&nbsp;_&nbsp;_&nbsp;_&nbsp;(f'&nbsp;a)&nbsp;_).&nbsp;apply&nbsp;(compI&nbsp;_&nbsp;B&nbsp;_).<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructor.&nbsp;apply&nbsp;GetX.&nbsp;intro&nbsp;a.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;refine&nbsp;(compI&nbsp;_&nbsp;_&nbsp;_&nbsp;(f'&nbsp;a)&nbsp;_).&nbsp;apply&nbsp;(compI&nbsp;_&nbsp;B&nbsp;_).<br/>
 Abort.<br/>
 <br/>
 CoFixpoint&nbsp;compSP&nbsp;{A&nbsp;B&nbsp;C&nbsp;:&nbsp;Type}&nbsp;(f&nbsp;:&nbsp;SP&nbsp;A&nbsp;B)&nbsp;(g&nbsp;:&nbsp;SP&nbsp;B&nbsp;C)&nbsp;:&nbsp;SP&nbsp;A&nbsp;C.<br/>

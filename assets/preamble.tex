@@ -1,0 +1,65 @@
+\usepackage[greek, polish]{babel}
+\usepackage{textgreek}
+\usepackage{pdfpages}
+
+% Poprawna obsługa podkreślników w identyfikatorach. Nie wolno ich łamać.
+\usepackage{underscore}
+\renewcommand{\BreakableUnderscore}{\textunderscore}
+
+% Format A4.
+\usepackage[a4paper,textwidth=6.5in,vmargin=1in]{geometry}
+
+% Napraw wyświetlanie unikodowych symboli matematycznych.
+\newcommand{\unicodeSqrt}[1]{\ensuremath{\sqrt{#1}}}
+\DeclareUnicodeCharacter{221A}{\unicodeSqrt}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{03BF}{\textomikron}
+
+% Źródłowe ~ zawsze wyświetlaj jako ~, nigdy jako TeXową negację.
+\let\lnot\sim
+
+% Napraw zakładki w panelu bocznym.
+\pdfstringdefDisableCommands
+{
+  \def\coqdocvar#1{}
+  \def\forall{∀}
+  \def\exists{∃}
+  \def\le{≤}
+  \def\lnot{\textasciitilde}
+  \def\rightarrow{→}
+  \def\times{×}
+}
+
+% Zapewnij przynajmniej jedną spację po numerze w spisie treści.
+\renewcommand{\numberline}[1]{#1\enspace}
+
+% Kod Coqa czcionką o stałej szerokości
+\renewenvironment{coqdoccode}{\par\footnotesize\ttfamily}{\par}
+\AtBeginDocument{\shorthandoff{"}}
+
+\let\coqdocvar\texttt
+\let\coqdoccst\texttt
+\let\coqdocind\texttt
+\let\coqdocconstr\texttt
+\let\coqdocmod\texttt
+\let\coqdocax\texttt
+
+% Tytuł, autor, wersja.
+\title{\Huge\textbf{Typonomikon}}
+\author{\Huge\textbf{Bezzębna Ryba}}
+\date
+{
+  Wersja: wciąż uboga, ale jakby mniej \\
+  Data: 8 listopada 2016 -- teraz
+}
+
+% Okładka.
+\AddToHook{begindocument/end}
+{
+  \includepdf[noautoscale,height=\paperheight,pagecommand=
+  {
+    \renewenvironment{titlepage}{}{}
+    \maketitle
+  }]{assets/index-bg.jpg}
+}

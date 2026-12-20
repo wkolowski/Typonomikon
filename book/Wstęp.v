@@ -279,8 +279,8 @@
 (** Mimo, iż Coq liczy sobie dobre 27 lat, książek na jego temat zaczęło
     przybywać dopiero od kilku. Z dostępnych pozycji polecenia
     godne są:
-    - #<a class='link' href='https://softwarefoundations.cis.upenn.edu/'>
-      Software Foundations</a># — sześciotomowa seria, w której skład wchodzą:
+    - {{https://softwarefoundations.cis.upenn.edu/}Software Foundations} —
+      sześciotomowa seria, w której skład wchodzą:
       - #<a class='link' href='https://softwarefoundations.cis.upenn.edu/lf-current/index.html'>
         Logical Foundations</a># — bardzo przystępne acz niekompletne
         wprowadzenie docCoqa. Omawia podstawy programowania funkcyjnego,
