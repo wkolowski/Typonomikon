@@ -1,8 +1,8 @@
 (** * M9b: Analiza numeryczna [TODO] *)
 
 (** Podwaliny pod analizę numeryczną w Coqu, wzięte z książki
-    #<a class='link' href='https://www.brianheinold.net/numerical/numerical_book.html'>
-    An Intuitive Guide to Numerical Methods</a>#.
+    {{https://www.brianheinold.net/numerical/numerical_book.html}
+    An Intuitive Guide to Numerical Methods}.
 *)
 
 Require Import List.

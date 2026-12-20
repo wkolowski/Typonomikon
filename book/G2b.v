@@ -316,12 +316,12 @@ Abort.
 (** ** Papiery *)
 
 (** Generowanie reguł indukcji dla zagnieżdżonych typów induktywnych:
-    #<a class='link' href='https://www.ps.uni-saarland.de/~ullrich/bachelor/thesis.pdf'>
-    Generating Induction Principles for Nested Inductive Types in MetaCoq</a>#
+    {{https://www.ps.uni-saarland.de/~ullrich/bachelor/thesis.pdf}
+    Generating Induction Principles for Nested Inductive Types in MetaCoq}
 
-    Patrz też: #<a class='link' href='https://hal.inria.fr/hal-01897468/document'>
+    Patrz też: {{https://hal.inria.fr/hal-01897468/document}
     Deriving proved equality tests in Coq-elpi: Stronger induction principles for
-    containers in Coq</a># (unarna translacja parametryczna)
+    containers in Coq} (unarna translacja parametryczna)
 *)
 
 (** * Metoda induktywnej dziedziny dla typów zagnieżdżonych (TODO) *)

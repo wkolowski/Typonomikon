@@ -1,6 +1,6 @@
 (** Zainspirowane przez podręcznik
-    #<a class='link' href='https://www.ps.uni-saarland.de/~smolka/drafts/icl2021.pdf'>
-    Modeling and Proving in Computational Type Theory Using the Coq Proof Assistant</a>#
+    {{https://www.ps.uni-saarland.de/~smolka/drafts/icl2021.pdf}
+    Modeling and Proving in Computational Type Theory Using the Coq Proof Assistant}
     (rozdział 14). *)
 
 Class Provability : Type :=

@@ -627,8 +627,8 @@ Print rev.
 (* ===> rev = 
         fix rev (A : Type) (l : list A) {struct l} : list A :=
         match l with
-        | [] => []
-        | h :: t => rev A t ++ [h]
+        | [[]] => [[]]
+        | h :: t => rev A t ++ [[h]]
         end
         : forall A : Type, list A -> list A *)
 
@@ -641,7 +641,7 @@ Print rev.
 
     Pozostaje nam rozwiązać równanie. Jeżeli nie potrafisz tego zrobić,
     dla prostych równań pomocny może być
-    #<a class='link' href='https://www.wolframalpha.com/'>WolframAlpha</a>#.
+    {{https://www.wolframalpha.com/}WolframAlpha}.
     Rozwijając to równanie mamy T(n) = n + (n - 1) + (n - 2) + ... + 1, więc
     T jest rzędu O(n^2).
 
@@ -685,7 +685,7 @@ Definition rev' {A : Type} (l : list A) : list A := rev_aux l [].
     którego dostawia na początek [h]. *)
 
 Compute rev_aux [1; 2; 3; 4; 5] [].
-(* ===> = [5; 4; 3; 2; 1] : list nat *)
+(* ===> = [[5; 4; 3; 2; 1]] : list nat *)
 
 (** Widzimy więc na własne oczy, że [rev_aux] rzeczywiście odwraca listę.
     Robi to przerzucając swój argument główy kawałek po kawałku do swojego

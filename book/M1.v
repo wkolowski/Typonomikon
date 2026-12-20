@@ -3,8 +3,8 @@
 (** * Pięć dziwnych definicji skończoności *)
 
 (** Wzięte z pracy
-    #<a class='link' href='https://doisinkidney.com/pdfs/masters-thesis.pdf'>
-    Finiteness in Cubical Type Theory</a>#. *)
+    {{https://doisinkidney.com/pdfs/masters-thesis.pdf}
+    Finiteness in Cubical Type Theory}. *)
 
 Require Import Equality.
 

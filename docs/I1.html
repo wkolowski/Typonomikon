@@ -1252,10 +1252,8 @@ Taktyki <span class="inlinecode"><span class="id" title="keyword">fix</span></sp
 
  Taktyki <span class="inlinecode"><span class="id" title="var">functional</span></span> <span class="inlinecode"><span class="id" title="tactic">induction</span></span> i <span class="inlinecode"><span class="id" title="var">functional</span></span> <span class="inlinecode"><span class="id" title="tactic">inversion</span></span> są związane z
     pojęciem indukcji funkcyjnej. Dość szczegółowy opis tej pierwszej jest w
-    <a class='link'
-        href='https://wkolowski.github.io/Seminar-Program-certification-in-Coq/#lab15'>
-    moich notatkach na seminarium.
-    </a>
+    <a href="https://wkolowski.github.io/Seminar-Program-certification-in-Coq/#lab15">
+    moich notatkach na seminarium</a>.
 
 <div class="paragraph"> </div>
 
@@ -1606,7 +1604,7 @@ Dzięki powyższym twierdzeniom możemy teraz posługiwać się taktykami
     a następnie udowodnij poniższe lematy. Ich sens na razie niech pozostanie
     ukryty — kiedyś być może napiszę coś na ten temat. Jeżeli intrygują cię
     one, więcej dowiesz się z
-    <a class='link' href='https://homotopytypetheory.org/book/'>HoTTBooka</a>. 
+    <a href="https://homotopytypetheory.org/book/">HoTTBooka</a>. 
 </div>
 <div class="code">
 
@@ -2773,8 +2771,8 @@ Taktyka <span class="inlinecode"><span class="id" title="tactic">trivial</span><
 <div class="paragraph"> </div>
 
  Przeczytaj w
-    <a class='link' href='https://coq.inria.fr/refman/proof-engine/tactics.html#coq:tacn.auto'>
-    manualu</a> dokładny opis działania taktyk <span class="inlinecode"><span class="id" title="tactic">auto</span></span> oraz <span class="inlinecode"><span class="id" title="tactic">trivial</span></span>. 
+    <a href="https://coq.inria.fr/refman/proof-engine/tactics.html#coq:tacn.auto">manualu</a>
+    dokładny opis działania taktyk <span class="inlinecode"><span class="id" title="tactic">auto</span></span> oraz <span class="inlinecode"><span class="id" title="tactic">trivial</span></span>. 
 <div class="paragraph"> </div>
 
 <a id="lab1075"></a><h2 class="section"><span class="inlinecode"><span class="id" title="tactic">autorewrite</span></span> i <span class="inlinecode"><span class="id" title="var">autounfold</span></span></h2>
@@ -2908,8 +2906,8 @@ Komenda <span class="inlinecode"><span class="id" title="keyword">Hint</span></s
 
 <div class="paragraph"> </div>
 
- Przeczytaj opis taktyki <span class="inlinecode"><span class="id" title="tactic">autorewrite</span></span> w manualu:
-    coq.inria.fr/refman/proof-engine/tactics.htmlcoq:tacn.autorewrite 
+ Przeczytaj opis taktyki <span class="inlinecode"><span class="id" title="tactic">autorewrite</span></span> w
+    <a href="https://coq.inria.fr/refman/proof-engine/tactics.html#coq:tacn.autorewrite">manualu</a>. 
 </div>
 <div class="code">
 
@@ -2938,7 +2936,7 @@ Komenda <span class="inlinecode"><span class="id" title="keyword">Hint</span></s
 <div class="doc">
 Na koniec omówimy taktykę <span class="inlinecode"><span class="id" title="var">autounfold</span></span>. Działa ona na podobnej zasadzie
     jak <span class="inlinecode"><span class="id" title="tactic">autorewrite</span></span>. Za pomocą komendy <span class="inlinecode"><span class="id" title="keyword">Hint</span></span> <span class="inlinecode"><span class="id" title="keyword">Unfold</span></span> dodajemy definicje do
-    do bazy podpowiedzi, dzięki czemu taktyka <span class="inlinecode"><span class="id" title="var">autounfold</span></span> <span class="inlinecode"><span class="id" title="keyword">with</span></span> <span class="inlinecode"><span class="id" title="var">db_0</span>,</span> <span class="inlinecode">...,</span> <span class="inlinecode"><span class="id" title="var">db_n</span></span>
+    bazy podpowiedzi, dzięki czemu taktyka <span class="inlinecode"><span class="id" title="var">autounfold</span></span> <span class="inlinecode"><span class="id" title="keyword">with</span></span> <span class="inlinecode"><span class="id" title="var">db_0</span>,</span> <span class="inlinecode">...,</span> <span class="inlinecode"><span class="id" title="var">db_n</span></span>
     potrafi odwinąć wszystkie definicje z baz <span class="inlinecode"><span class="id" title="var">db_0</span></span>, ..., <span class="inlinecode"><span class="id" title="var">db_n</span></span>.
 
 <div class="paragraph"> </div>
@@ -2962,17 +2960,18 @@ Na koniec omówimy taktykę <span class="inlinecode"><span class="id" title="var
 
 <div class="paragraph"> </div>
 
- Przeczytaj w manualu opis taktyki <span class="inlinecode"><span class="id" title="var">autounfold</span></span>:
-    coq.inria.fr/refman/proof-engine/tactics.htmlcoq:tacn.autounfold 
+ Przeczytaj w manualu opis taktyki <span class="inlinecode"><span class="id" title="var">autounfold</span></span> w
+    <a href="https://coq.inria.fr/refman/proof-engine/tactics.html#coq:tacn.autounfold">manualu</a>. 
 <div class="paragraph"> </div>
 
 <a id="lab1078"></a><h4 class="section">Ćwiczenie (bazy podpowiedzi)</h4>
 
 <div class="paragraph"> </div>
 
- Przeczytaj w manualu dokładny opis działania systemu baz podpowiedzi
-    oraz komend pozwalających go kontrolować:
-    coq.inria.fr/refman/proof-engine/tactics.htmlcontrolling-automation 
+ Przeczytaj w
+    <a href="https://coq.inria.fr/refman/proof-engine/tactics.html#controlling-automation">manualu</a>
+    dokładny opis działania systemu baz podpowiedzi oraz komend pozwalających go
+    kontrolować. 
 <div class="paragraph"> </div>
 
 <a id="lab1079"></a><h1 class="section">Pierścienie, ciała i arytmetyka</h1>
@@ -3014,8 +3013,8 @@ Na koniec omówimy taktykę <span class="inlinecode"><span class="id" title="var
 <div class="paragraph"> </div>
 
  Przyczytaj w
-    <a class='link' href='https://coq.inria.fr/refman/addendum/ring.html'>
-    manualu</a> opis 5 wymienionych wyżej taktyk. 
+    <a href="https://coq.inria.fr/refman/addendum/ring.html">manualu</a>
+    opis 5 wymienionych wyżej taktyk. 
 <div class="paragraph"> </div>
 
 <a id="lab1081"></a><h1 class="section">Zmienne egzystencjalne i ich taktyki (TODO)</h1>
@@ -3093,7 +3092,7 @@ Na koniec omówimy taktykę <span class="inlinecode"><span class="id" title="var
 
     Ekspansję beta implementuje taktyka <span class="inlinecode"><span class="id" title="tactic">pattern</span></span>. Rozumowanie za jej pomocą
     nie jest zbyt częstne, ale niemniej jednak kilka razy mi się przydało.
-    Przeczytaj opis taktyki <span class="inlinecode"><span class="id" title="tactic">pattern</span></span> w manuaulu.
+    Przeczytaj opis taktyki <span class="inlinecode"><span class="id" title="tactic">pattern</span></span> w manualu.
 
 <div class="paragraph"> </div>
 
@@ -3113,7 +3112,7 @@ Na koniec omówimy taktykę <span class="inlinecode"><span class="id" title="var
 <li> l — linear
 
 </li>
-<li> n — nonlinar
+<li> n — nonlinear
 
 </li>
 <li> i — integer
@@ -3129,8 +3128,8 @@ Na koniec omówimy taktykę <span class="inlinecode"><span class="id" title="var
 <div class="paragraph"> </div>
 
  Przeczytaj w
-    <a class='link' href='https://coq.inria.fr/refman/addendum/micromega.html'>
-    manualu</a>, co one robią. 
+    <a href="https://coq.inria.fr/refman/addendum/micromega.html">manualu</a>,
+    co one robią. 
 <div class="paragraph"> </div>
 
 <a id="lab1089"></a><h4 class="section">Ćwiczenie (wyższa magia)</h4>
@@ -3147,17 +3146,14 @@ Na koniec omówimy taktykę <span class="inlinecode"><span class="id" title="var
  Ltac w pewnym sensie nie jest jedynym językiem taktyk, jakiego możemy
     użyć do dowodzenia w Coqu — są inne. Głównymi konkurentami Ltaca są:
 <ul class="doclist">
-<li> <a class='link' href='https://gmalecha.github.io/reflections/2016/rtac-technical-overview'>
-      Rtac</a>
+<li> <a href="https://gmalecha.github.io/reflections/2016/rtac-technical-overview">Rtac</a>
 
 </li>
-<li> <a class='link' href='https://plv.mpi-sws.org/mtac/'>Mtac</a>
+<li> <a href="https://plv.mpi-sws.org/mtac/">Mtac</a>
 
 </li>
-<li> <a class='link' href='https://coq.inria.fr/refman/proof-engine/ssreflect-proof-language.html'>
-      ssreflect</a> (patrz też:
-      <a class='link' href='https://math-comp.github.io/math-comp/'>
-      Mathematical Components Books</a>) 
+<li> <a href="https://coq.inria.fr/refman/proof-engine/ssreflect-proof-language.html">ssreflect</a>
+      (patrz też: <a href="https://math-comp.github.io/math-comp/">Mathematical Components Books</a>) 
 </li>
 </ul>
 
@@ -3214,20 +3210,14 @@ Na koniec omówimy taktykę <span class="inlinecode"><span class="id" title="var
     zadaniami. Jeżeli jednak uważasz je za upośledzone, nie jesteś jeszcze
     stracony! Alternatywne opisy niektórych taktyk dostępne są też tu:
 <ul class="doclist">
-<li> <a class='link' href='https://pjreddie.com/coq-tactics/'>
-      pjreddie.com/coq-tactics/
-      </a>
+<li> <a href="https://pjreddie.com/coq-tactics/">pjreddie.com/coq-tactics/</a>
 
 </li>
-<li> <a class='link'
-          href='https://cs.cornell.edu/courses/cs3110/2017fa/a5/coq-tactics-cheatsheet.html'>
-      cs.cornell.edu/courses/cs3110/2017fa/a5/coq-tactics-cheatsheet.html
-      </a>
+<li> <a href="https://cs.cornell.edu/courses/cs3110/2017fa/a5/coq-tactics-cheatsheet.html">
+      cs.cornell.edu/courses/cs3110/2017fa/a5/coq-tactics-cheatsheet.html</a>
 
 </li>
-<li> <a class='link' href='https://typesofnote.com/posts/coq-cheat-sheet.html'>
-      typesofnote.com/posts/coq-cheat-sheet.html
-      </a> 
+<li> <a href="https://typesofnote.com/posts/coq-cheat-sheet.html">typesofnote.com/posts/coq-cheat-sheet.html</a> 
 </li>
 </ul>
 

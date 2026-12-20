@@ -458,13 +458,13 @@ with
     są indeksami [Term], a [Ctx], [Ty] i [Term] są indeksami [TermConv].
 
     Cóż, to by było na tyle w tym temacie.
-    #<a class='link' href='https://www.sadistic.pl/lawa-oburzonych-vt22270.htm'>
-    Ława oburzonych</a># wyraża w tym momencie swoje najwyższe oburzenie na brak
+    {{https://www.sadistic.pl/lawa-oburzonych-vt22270.htm}Ława oburzonych}
+    wyraża w tym momencie swoje najwyższe oburzenie na brak
     indukcji-indukcji w Coqu.
 
     Jednak uszy do góry - istnieją już języki, które jakoś sobie radzą z
     indukcją-indukcją. Jednym z nich jest wspomniana we wstępie
-    #<a class='link' href='https://agda.readthedocs.io/en/latest/'>Agda</a>#. *)
+    {{https://agda.readthedocs.io/en/latest/}Agda}. *)
 
 (** * Sterty binarne *)
 

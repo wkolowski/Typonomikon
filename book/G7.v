@@ -241,8 +241,7 @@ Fail CoFixpoint complete' {A : Type} (n : nat) (x : A) : Tree A :=
 
 Fail Definition max (n : nat) (m : conat) : conat := max (from_nat n) m.
 
-(* #<a class='link' href='https://www.cse.chalmers.se/~nad/publications/danielsson-docent.pdf'>
-   Sprawdź to</a>#. *)
+(* {{https://www.cse.chalmers.se/~nad/publications/danielsson-docent.pdf}Sprawdź to}. *)
 
 (* Fixpoint max (n : nat) (m : conat) : conat :=
 match n, out m with

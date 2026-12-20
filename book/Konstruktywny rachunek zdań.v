@@ -149,7 +149,7 @@ Locate "~".
     obserwując skutki działania każdej komendy i taktyki.
 
     W razie problemów z CoqIDE poszukaj pomocy w
-    #<a class='link' href='https://coq.inria.fr/refman/practical-tools/coqide.html'>manualu</a>#. *)
+    {{https://coq.inria.fr/refman/practical-tools/coqide.html}manualu}. *)
 
 Section constructive_propositional_logic.
 
@@ -1087,11 +1087,9 @@ Qed.
       pomocą taktyk [unfold iff] oraz [unfold iff in ...]
 
     Tutaj dodatkowa
-    #<a class='link'
-        href='https://github.com/wkolowski/Typonomikon/blob/master/txt/ściągi/logika.md'>
-    ściąga</a>#, w nieco bardziej czytelnym formacie. A tutaj inna
-    #<a class='link' href='https://www.inf.ed.ac.uk/teaching/courses/tspl/cheatsheet.pdf'>
-    ściąga</a>#. *)
+    {{https://github.com/wkolowski/Typonomikon/blob/master/txt/ściągi/logika.md}ściąga},
+    w nieco bardziej czytelnym formacie. A tutaj inna
+    {{https://www.inf.ed.ac.uk/teaching/courses/tspl/cheatsheet.pdf}ściąga}. *)
 
 (** * Kombinatory taktyk *)
 
@@ -1269,7 +1267,7 @@ Proof.
 Qed.
 
 (** [idtac] to taktyka identycznościowa, czyli taka, która nic
-    nic robi. Sama w sobie nie jest zbyt użyteczna, ale przydaje
+    nie robi. Sama w sobie nie jest zbyt użyteczna, ale przydaje
     się do czasem do tworzenia bardziej skomplikowanych taktyk.
 
     Kombinator [do] pozwala nam użyć danej taktyki określoną ilość
@@ -1360,8 +1358,7 @@ Qed.
     najpowszechniej używane. Nie są to jednak wszystkie kombinatory
     — jest ich znacznie więcej. Opisy taktyk i kombinatorów
     z biblioteki standardowej znajdziesz w
-    #<a class='link' href='https://coq.inria.fr/refman/coq-tacindex.html'>
-    manualu</a>#. *)
+    {{https://coq.inria.fr/refman/coq-tacindex.html}manualu}. *)
 
 (** * Zadania (TODO) *)
 

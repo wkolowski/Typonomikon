@@ -1210,7 +1210,7 @@ Check eq_rect_r.
           P x -> forall y : A, y = x -> P y *)
 
 (** [eq_rect] oraz [eq_rect_r] to groźnie wyglądające lematy, ale sprawa tak
-    na prawdę jest dość prosta: to one wykonują całą pracę za każdym razem,
+    naprawdę jest dość prosta: to one wykonują całą pracę za każdym razem,
     kiedy używasz taktyki [rewrite]. Jeżeli cel jest postaci [P x] i użyjemy
     na nim [rewrite H], gdzie [H : x = y], to [rewrite] zamienia cel na
     [eq_rect _ _ _ cel _ H], które jest już typu [P y]. [eq_rect_r] działa

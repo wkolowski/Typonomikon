@@ -705,8 +705,8 @@ End nimpl_lemmas.
 
 (** **** Ćwiczenie (conditioned disjunction) *)
 
-(** #<a class='link' href='https://en.wikipedia.org/wiki/Conditioned_disjunction'>
-    Wikipedia</a># podaje poniższą definicję pewnego dziwnego spójnika: *)
+(** {{https://en.wikipedia.org/wiki/Conditioned_disjunction}Wikipedia}
+    podaje poniższą definicję pewnego dziwnego spójnika: *)
 
 Definition conditioned_disjunction (P Q R : Prop) : Prop :=
   (Q -> P) /\ (~ Q -> R).

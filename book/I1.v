@@ -897,10 +897,8 @@ Defined.
 
 (** Taktyki [functional induction] i [functional inversion] są związane z
     pojęciem indukcji funkcyjnej. Dość szczegółowy opis tej pierwszej jest w
-    #<a class='link'
-        href='https://wkolowski.github.io/Seminar-Program-certification-in-Coq/##lab15'>
-    moich notatkach na seminarium.
-    </a>#
+    {{https://wkolowski.github.io/Seminar-Program-certification-in-Coq/#lab15}
+    moich notatkach na seminarium}.
 
     Drugą z nich póki co pominiemy. Kiedyś z pewnością napiszę coś więcej
     o indukcji funkcyjnej lub chociaż przetłumaczę zalinkowane notatki na
@@ -1141,7 +1139,7 @@ Qed.
     a następnie udowodnij poniższe lematy. Ich sens na razie niech pozostanie
     ukryty — kiedyś być może napiszę coś na ten temat. Jeżeli intrygują cię
     one, więcej dowiesz się z
-    #<a class='link' href='https://homotopytypetheory.org/book/'>HoTTBooka</a>#. *)
+    {{https://homotopytypetheory.org/book/}HoTTBooka}. *)
 
 Require Import Coq.Program.Basics.
 
@@ -2079,8 +2077,8 @@ Proof. trivial. Abort.
 (** **** Ćwiczenie (auto i trivial) *)
 
 (** Przeczytaj w
-    #<a class='link' href='https://coq.inria.fr/refman/proof-engine/tactics.html##coq:tacn.auto'>
-    manualu</a># dokładny opis działania taktyk [auto] oraz [trivial]. *)
+    {{https://coq.inria.fr/refman/proof-engine/tactics.html#coq:tacn.auto}manualu}
+    dokładny opis działania taktyk [auto] oraz [trivial]. *)
 
 (** ** [autorewrite] i [autounfold] *)
 
@@ -2172,8 +2170,8 @@ End autorewrite_ex.
 
 (** **** Ćwiczenie (autorewrite) *)
 
-(** Przeczytaj opis taktyki [autorewrite] w manualu:
-    coq.inria.fr/refman/proof-engine/tactics.html#coq:tacn.autorewrite *)
+(** Przeczytaj opis taktyki [autorewrite] w
+    {{https://coq.inria.fr/refman/proof-engine/tactics.html#coq:tacn.autorewrite}manualu}. *)
 
 Section autounfold_ex.
 
@@ -2192,7 +2190,7 @@ Qed.
 
 (** Na koniec omówimy taktykę [autounfold]. Działa ona na podobnej zasadzie
     jak [autorewrite]. Za pomocą komendy [Hint Unfold] dodajemy definicje do
-    do bazy podpowiedzi, dzięki czemu taktyka [autounfold with db_0, ..., db_n]
+    bazy podpowiedzi, dzięki czemu taktyka [autounfold with db_0, ..., db_n]
     potrafi odwinąć wszystkie definicje z baz [db_0], ..., [db_n].
 
     Jak pokazuje nasz głupi przykład, jest ona średnio użyteczna, gdyż taktyka
@@ -2205,14 +2203,15 @@ End autounfold_ex.
 
 (** **** Ćwiczenie (autounfold) *)
 
-(** Przeczytaj w manualu opis taktyki [autounfold]:
-    coq.inria.fr/refman/proof-engine/tactics.html#coq:tacn.autounfold *)
+(** Przeczytaj w manualu opis taktyki [autounfold] w
+    {{https://coq.inria.fr/refman/proof-engine/tactics.html#coq:tacn.autounfold}manualu}. *)
 
 (** **** Ćwiczenie (bazy podpowiedzi) *)
 
-(** Przeczytaj w manualu dokładny opis działania systemu baz podpowiedzi
-    oraz komend pozwalających go kontrolować:
-    coq.inria.fr/refman/proof-engine/tactics.html#controlling-automation *)
+(** Przeczytaj w
+    {{https://coq.inria.fr/refman/proof-engine/tactics.html#controlling-automation}manualu}
+    dokładny opis działania systemu baz podpowiedzi oraz komend pozwalających go
+    kontrolować. *)
 
 (** * Pierścienie, ciała i arytmetyka *)
 
@@ -2242,8 +2241,8 @@ End autounfold_ex.
 (** **** Ćwiczenie (pierścienie i ciała) *)
 
 (** Przyczytaj w
-    #<a class='link' href='https://coq.inria.fr/refman/addendum/ring.html'>
-    manualu</a># opis 5 wymienionych wyżej taktyk. *)
+    {{https://coq.inria.fr/refman/addendum/ring.html}manualu}
+    opis 5 wymienionych wyżej taktyk. *)
 
 (** * Zmienne egzystencjalne i ich taktyki (TODO) *)
 
@@ -2295,7 +2294,7 @@ End autounfold_ex.
 
     Ekspansję beta implementuje taktyka [pattern]. Rozumowanie za jej pomocą
     nie jest zbyt częstne, ale niemniej jednak kilka razy mi się przydało.
-    Przeczytaj opis taktyki [pattern] w manuaulu.
+    Przeczytaj opis taktyki [pattern] w manualu.
 
     TODO: być może ćwiczenie to warto byłoby rozszerzyć do pełnoprawnego
     podrozdziału. *)
@@ -2307,14 +2306,14 @@ End autounfold_ex.
     [lia], [nia], [lra], [nra]. Nazwy taktyk można zdekodować w następujący
     sposób:
     - l — linear
-    - n — nonlinar
+    - n — nonlinear
     - i — integer
     - r — real/rational
     - a — arithmetic *)
 
 (** Przeczytaj w
-    #<a class='link' href='https://coq.inria.fr/refman/addendum/micromega.html'>
-    manualu</a>#, co one robią. *)
+    {{https://coq.inria.fr/refman/addendum/micromega.html}manualu},
+    co one robią. *)
 
 (** **** Ćwiczenie (wyższa magia) *)
 
@@ -2324,13 +2323,10 @@ End autounfold_ex.
 
 (** Ltac w pewnym sensie nie jest jedynym językiem taktyk, jakiego możemy
     użyć do dowodzenia w Coqu — są inne. Głównymi konkurentami Ltaca są:
-    - #<a class='link' href='https://gmalecha.github.io/reflections/2016/rtac-technical-overview'>
-      Rtac</a>#
-    - #<a class='link' href='https://plv.mpi-sws.org/mtac/'>Mtac</a>#
-    - #<a class='link' href='https://coq.inria.fr/refman/proof-engine/ssreflect-proof-language.html'>
-      ssreflect</a># (patrz też:
-      #<a class='link' href='https://math-comp.github.io/math-comp/'>
-      Mathematical Components Books</a>#) *)
+    - {{https://gmalecha.github.io/reflections/2016/rtac-technical-overview}Rtac}
+    - {{https://plv.mpi-sws.org/mtac/}Mtac}
+    - {{https://coq.inria.fr/refman/proof-engine/ssreflect-proof-language.html}ssreflect}
+      (patrz też: {{https://math-comp.github.io/math-comp/}Mathematical Components Books}) *)
 
 (** Pierwsze dwa, [Rtac] i [Mtac], faktycznie są osobnymi językami taktyk,
     znacznie różniącymi się od Ltaca. Nie będziemy się nimi zajmować,
@@ -2365,16 +2361,10 @@ End autounfold_ex.
     z manuala, ale nadrabia (mam nadzieję) wplecionymi w tekst przykładami i
     zadaniami. Jeżeli jednak uważasz je za upośledzone, nie jesteś jeszcze
     stracony! Alternatywne opisy niektórych taktyk dostępne są też tu:
-    - #<a class='link' href='https://pjreddie.com/coq-tactics/'>
-      pjreddie.com/coq-tactics/
-      </a>#
-    - #<a class='link'
-          href='https://cs.cornell.edu/courses/cs3110/2017fa/a5/coq-tactics-cheatsheet.html'>
-      cs.cornell.edu/courses/cs3110/2017fa/a5/coq-tactics-cheatsheet.html
-      </a>#
-    - #<a class='link' href='https://typesofnote.com/posts/coq-cheat-sheet.html'>
-      typesofnote.com/posts/coq-cheat-sheet.html
-      </a># *)
+    - {{https://pjreddie.com/coq-tactics/}pjreddie.com/coq-tactics/}
+    - {{https://cs.cornell.edu/courses/cs3110/2017fa/a5/coq-tactics-cheatsheet.html}
+      cs.cornell.edu/courses/cs3110/2017fa/a5/coq-tactics-cheatsheet.html}
+    - {{https://typesofnote.com/posts/coq-cheat-sheet.html}typesofnote.com/posts/coq-cheat-sheet.html} *)
 
 (** Poznawszy podstawy Ltaca oraz całe zoo przeróżnych taktyk, do zostania
     pełnoprawnym inżynierem dowodu (ang. proof engineer, ukute przez analogię

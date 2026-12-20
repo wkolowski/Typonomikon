@@ -817,9 +817,8 @@ Qed.
     Na koniec spróbujmy zastosować naszą nowo zdobytą ideę do filozofii
     religii. Amerykański myśliciel Mencjusz Moldbug zauważył (pewnie nie
     jako pierwszy, ale ja dowiedziałem się tego od niego) w swoim poście
-    #<a class='link'
-        href='https://www.unqualified-reservations.org/2007/04/why-do-atheists-believe-in-religion/'>
-    Dlaczego ateiści wierzą w religię?</a>#,
+    {{https://www.unqualified-reservations.org/2007/04/why-do-atheists-believe-in-religion/}
+    Dlaczego ateiści wierzą w religię?},
     że wiara i ogólniej poglądy religijne mają (przynajmniej z punktu
     widzenia ateisty) znaczenie jedynie pośrednie, wyrażające się w
     działaniach ludzi je wyznających w rzeczywistym świecie (świat
@@ -1276,7 +1275,7 @@ Qed.
 (** * Składanie modalności *)
 
 (** Skoro modalności mamy w małym palcu, to czas na... ale czekaj! Czy
-    aby napewno wiemy o modalnościach już wszystko? I tak i nie. Wiemy
+    aby na pewno wiemy o modalnościach już wszystko? I tak i nie. Wiemy
     wszystko co powinniśmy o modalnościach, które na nasze potrzeby
     nazwiemy "modalnościami prostymi" - nie będę tego pojęcia definiował.
 
@@ -1492,7 +1491,5 @@ Qed.
     punktu widzenia modalności nie wnoszą niczego ciekawego.
 
     Jeśliś pogubił się w tym modalnościowym zoo, nie lękaj się! Zrobiłem
-    #<a class='link'
-        href='https://github.com/wkolowski/Typonomikon/blob/master/txt/ściągi/modalności.md'>
-    ściągę</a>#. *)
+    {{https://github.com/wkolowski/Typonomikon/blob/master/txt/ściągi/modalności.md}ściągę}. *)
 

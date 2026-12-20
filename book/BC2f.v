@@ -199,8 +199,7 @@ Check @functional_extensionality.
 
 (** Z tarapatów wybawić nas może jedynie aksjomat ekstensjonalności dla
     funkcji, zwany w Coqu [functional_extensionality] (dla funkcji, które
-    nie są zależne) lub [functional_extensionality_dep] (dla funkcji
-    zależnych).
+    nie są zależne) lub, dla funkcji zależnych, [functional_extensionality_dep].
 
     Aksjomat ten głosi, że [f] i [g] są równe, jeżeli są równe dla wszystkich
     argumentów. Jest on bardzo użyteczny, a przy tym nie ma żadnych smutnych
@@ -467,8 +466,7 @@ Definition injective {A B : Type} (f : A -> B) : Prop :=
     tłumaczenie "wstrzyknięcie". Jeżeli funkcja jest injekcją, to możemy
     też powiedzieć, że jest "injektywna". Inną nazwą jest "funkcja
     różnowartościowa". Na wiki można zapoznać się z
-    #<a class='link' href='https://en.wikipedia.org/wiki/Bijection,_injection_and_surjection'>
-    obrazkami poglądowymi</a>#.
+    {{https://en.wikipedia.org/wiki/Bijection,_injection_and_surjection}obrazkami poglądowymi}.
 
     Podstawowa idea jest prosta: jeżeli funkcja jest injekcją, to identyczne
     jej wartości pochodzą od równych argumentów.
@@ -1253,7 +1251,7 @@ Compute weirder [1; 2; 3; 4; 5].
 (* ===> = [[2; 3; 1; 4; 5]] : list nat *)
 
 Compute iter weirder 3 [1; 2; 3; 4; 5].
-(* ===> = [1; 2; 3; 4; 5] : list nat *)
+(* ===> = [[1; 2; 3; 4; 5]] : list nat *)
 
 Lemma weirder_inv_3 :
   forall A : Type, gen_involutive 3 (@weirder A).

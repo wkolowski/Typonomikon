@@ -472,9 +472,8 @@ match n with
 end.
 
 (** Funkcja ta próbuje policzyć n-tą
-    #<a class='link' href='https://en.wikipedia.org/wiki/Fibonacci_number'>
-    liczbę Fibonacciego</a>#, ale słabo jej to wychodzi, gdyż dostajemy
-    następujący błąd: *)
+    {{https://en.wikipedia.org/wiki/Fibonacci_number}liczbę Fibonacciego},
+    ale słabo jej to wychodzi, gdyż dostajemy następujący błąd: *)
 
 (* Recursive definition of fib is ill-formed.
    In environment

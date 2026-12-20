@@ -68,6 +68,9 @@ build_coqdoc                       \
   --latex                          \
   -p "\input{assets/preamble.tex}"
 
+# Napraw linki zawierające # w wygenerowanym pliku .tex
+sed -i -E 's/(\\url\{[^}#]*)#/\1\\#/g' tex/Książka.tex
+
 # Skompiluj źródła .tex do PDF i umieść w tex/.
 latexmk tex/Książka.tex -outdir=tex/ -pdf -quiet
 

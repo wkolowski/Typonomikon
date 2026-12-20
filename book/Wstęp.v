@@ -155,7 +155,7 @@
     Twierdzenie: istnieją takie dwie liczby niewymierne a i b, że a ^ b
     (a podniesione do potęgi b) jest liczbą wymierną.
 
-    Dowód: rozważmy, czy √2 ^ √2 jest liczba niewymierną.
+    Dowód: rozważmy, czy √2 ^ √2 jest liczbą niewymierną.
 
     Jeśli tak, to niech a = √2 ^ √2, b = √2. Wtedy a jest niewymierne na mocy
     założenia, b jest niewymierne bo √2 jest niewymierny, zaś
@@ -281,23 +281,23 @@
     godne są:
     - {{https://softwarefoundations.cis.upenn.edu/}Software Foundations} —
       sześciotomowa seria, w której skład wchodzą:
-      - #<a class='link' href='https://softwarefoundations.cis.upenn.edu/lf-current/index.html'>
-        Logical Foundations</a># — bardzo przystępne acz niekompletne
-        wprowadzenie docCoqa. Omawia podstawy programowania funkcyjnego,
+      - {{https://softwarefoundations.cis.upenn.edu/lf-current/index.html}
+        Logical Foundations} — bardzo przystępne acz niekompletne
+        wprowadzenie do Coqa. Omawia podstawy programowania funkcyjnego,
         rekursję i indukcję strukturalną, polimorfizm, podstawy logiki i
         prostą automatyzację.
-      - #<a class='link' href='https://softwarefoundations.cis.upenn.edu/plf-current/index.html'>
-        Programming Language Foundations</a># — wprowadzenie do teorii języków
+      - {{https://softwarefoundations.cis.upenn.edu/plf-current/index.html}
+        Programming Language Foundations} — wprowadzenie do teorii języków
         programowania. Omawia definiowanie ich składni i semantyki, dowodzenie
         ich właściwości oraz podstawy systemów typów i proste optymalizacje.
         Zawiera też kilka rozdziałów na temat bardziej zaawansowanej automatyzacji.
-      - #<a class='link' href='https://softwarefoundations.cis.upenn.edu/vfa-current/index.html'>
-        Verified Functional Algorithms </a># — jak sama nazwa wskazuje, skupia
+      - {{https://softwarefoundations.cis.upenn.edu/vfa-current/index.html}
+        Verified Functional Algorithms} — jak sama nazwa wskazuje, skupia
         się ona na algorytmach, adaptowaniu ich do realiów języków funkcyjnych
         oraz weryfikacji poprawności ich działania. Nie jest ona jeszcze zbyt
         dopracowana, ale pewnie zmieni się to w przyszłości.
-      - #<a class='link' href='https://softwarefoundations.cis.upenn.edu/qc-current/index.html'>
-        QuickChick: Property-Based Testing in Coq </a># — ten tom traktuje o
+      - {{https://softwarefoundations.cis.upenn.edu/qc-current/index.html}
+        QuickChick: Property-Based Testing in Coq} — ten tom traktuje o
         bibliotece QuickChick, służącej do testowania poprawności programów.
         Mogłoby się wydawać, że skoro w Coqu można dowodzić poprawności, to
         testowanie nie jest potrzebne, ale nic bardziej mylnego - narzędzia
@@ -305,7 +305,7 @@
         dla nieprawdziwego "twierdzenia" zanim człowiek zdąży się zastanowić,
         czy jest ono poprawne, czy nie, a co dopiero je udowodnić.
       - Pozostałe dwa tomy z tej serii nie są moim zdaniem warte uwagi.
-    - #<a class='link' href='https://www.labri.fr/perso/casteran/CoqArt/'>Coq'Art</a># —
+    - {{https://www.labri.fr/perso/casteran/CoqArt/}Coq'Art} —
       książka nieco szerzej opisująca język Coq, poświęca sporo
       miejsca rachunkowi konstrukcji i aspektom teoretycznym. Zawiera
       także rozdziały dotyczące automatyzacji, silnej specyfikacji,
@@ -313,17 +313,17 @@
       wersję francuską, która jest dostępna za darmo. Wersję angielską
       można za darmo pobrać z ruskich stronek z pirackimi książkami, ale
       broń Boże tego nie rób! Piractwo to grzech.
-    - #<a class='link' href='https://adam.chlipala.net/cpdt'>
-      Certified Programming with Dependent Types</a># (w skrócie CPDT) - książka
+    - {{https://adam.chlipala.net/cpdt}
+      Certified Programming with Dependent Types} (w skrócie CPDT) - książka
       dla zaawansowanych, traktująca o praktycznym użyciu typów zależnych oraz
       kładąca bardzo mocny nacisk na automatyzację.
-    - #<a class='link' href='http://ilyasergey.net/pnp/'>Programs and Proofs</a># —
+    - {{http://ilyasergey.net/pnp/}Programs and Proofs} —
       notatki do wykładów z załączonymi ćwiczeniami. Omawiają podstawy Coqa
       podstawy Coqa, po czym poruszają takie tematy, jak reflekcja boolowska,
       język taktyk Ssreflect oraz reprezentowanie struktur matematycznych.
       Uwaga: czytelnik powinien już umieć programować i znać podstawy matematyki.
-    - #<a class='link' href='https://math-comp.github.io/mcb/book.pdf'>
-      Mathematical Components Book</a># to książka dotycząca biblioteki o nazwie
+    - {{https://math-comp.github.io/mcb/book.pdf}
+      Mathematical Components Book} to książka dotycząca biblioteki o nazwie
       Mathematical Components. Zawiera ona wprowadzenie do Coqa, ale poza tym
       opisuje też dwie inne rzeczy:
       - Metodologię dowodzenia zwaną _małoskalowa reflekcja_
@@ -335,15 +335,14 @@
         wprowadza w stosunku do niego wiele ulepszeń i udogodnień,
         umożliwiając między innymi sprawne zastosowanie metodologii
         _small scale reflection_ w praktyce
-    - #<a class='link' href='https://coq.inria.fr/refman/'>Manual</a>#
+    - {{https://coq.inria.fr/refman/}Manual}
       nie jest wprawdzie zbyt przyjazny do czytania ciurkiem, ale
       to chyba jedyny dokument, który opisuje najgłębsze zakamarki Coqa.
       Można tu znaleźć wiele wartościowych informacji, których brakuje
       gdzie indziej.
-    - #<a class='link' href='http://adam.chlipala.net/frap/'>
-      Formal Reasoning About Programs</a># — ta książka jest jeszcze w trakcie
-      pisania. Nie wiem o czym jest i nie polecam czytać dopóki jest oznaczona
-      jako draft.  *)
+    - {{http://adam.chlipala.net/frap/}Formal Reasoning About Programs} —
+      ta książka jest jeszcze w trakcie pisania. Nie wiem o czym jest i
+      nie polecam czytać dopóki jest oznaczona jako draft.  *)
 
 (** Zalecana kolejność czytania:
     SF, część 1 -> (Coq'Art) -> (MCB) -> SF, część 2 i 3 -> CPDT -> (FRAP) ->
@@ -354,38 +353,35 @@
 (** W Internecie można też dokopać się do blogów, na których przynajmniej
     część postów dotyczy Coqa. Póki co nie miałem czasu wszystkich przeczytać
     i wobec tego większość linków wrzucam w ciemno:
-    - #<a class='link' href='http://poleiro.info/'>poleiro.info</a>#
+    - {{http://poleiro.info/}poleiro.info}
       (znajdziesz tu posty na temat parsowania, kombinatorycznej teorii gier,
       czytelnego strukturyzowania dowodu, unikania automatycznego generowania
       nazw, przeszukiwania, algorytmów sortowania oraz dowodzenia przez reflekcję).
-    - #<a class='link' href='http://coq-blog.clarus.me/'>coq-blog.clarus.me</a>#
-    - #<a class='link' href='https://gmalecha.github.io/'>gmalecha.github.io</a>#
-    - #<a class='link' href='http://seb.mondet.org/blog/'>seb.mondet.org/blog</a>#
+    - {{http://coq-blog.clarus.me/}coq-blog.clarus.me}
+    - {{https://gmalecha.github.io/}gmalecha.github.io}
+    - {{http://seb.mondet.org/blog/}seb.mondet.org/blog}
       (znajdziesz tu 3 posty na temat silnych specyfikacji)
-    - #<a class='link' href='http://gallium.inria.fr/blog/'>gallium.inria.fr/blog</a>#
+    - {{http://gallium.inria.fr/blog/}gallium.inria.fr/blog}
       (znajdziesz tu posty na temat mechanizmu ewaluacji, inwersji, weryfikacji parserów
       oraz pisania pluginów do Coqa; większość materiału jest już dość leciwa)
-    - #<a class='link' href='https://homes.cs.washington.edu/~jrw12/##blog'>
-      homes.cs.washington.edu/~jrw12/##blog</a>#
-    - #<a class='link' href='http://osa1.net/tags/coq'>osa1.net/tags/coq</a>#
-    - #<a class='link' href='http://coqhott.gforge.inria.fr/blog/'>
-      coqhott.gforge.inria.fr/blog</a># *)
+    - {{https://homes.cs.washington.edu/~jrw12/#blog}Blog losowego kolesia}
+    - {{http://osa1.net/tags/coq}osa1.net/tags/coq}
+    - {{http://coqhott.gforge.inria.fr/blog/}coqhott.gforge.inria.fr/blog} *)
 
 (** ** Inne *)
 
 (** Coq ma też swój subreddit na Reddicie (można tu znaleźć różne rzeczy, w
     tym linki do prac naukowych) oraz tag na StackOverflow, gdzie można
     zadawać i odpowiadać na pytania:
-    - #<a class='link' href='https://github.com/coq-community/awesome-coq'>
-      Gigantyczna lista wszystkich Coqowych zasobów (książek, blogów, forów, etc.)</a>#
-    - #<a class='link' href='https://coq.inria.fr'>Strona domowa</a>#
-    - #<a class='link' href='https://github.com/coq/coq'>GitHub</a>#
-    - #<a class='link' href='https://coq.discourse.group'>Forum</a>#
-    - #<a class='link' href='https://coq.zulipchat.com'>Czat</a>#
-    - #<a class='link' href='https://stackoverflow.com/questions/tagged/coq'>Stack Overflow</a>#
-    - #<a class='link' href='https://www.reddit.com/r/Coq/'>Reddit</a>#
-    - #<a class='link' href='https://proofassistants.stackexchange.com/'>
-      Proof Assistants Stack Exchange</a># — kolejne miejsce, gdzie można zadawać
+    - {{https://github.com/coq-community/awesome-coq}
+      Gigantyczna lista wszystkich Coqowych zasobów (książek, blogów, forów, etc.)}
+    - {{https://coq.inria.fr}Strona domowa}
+    - {{https://github.com/coq/coq}GitHub}
+    - {{https://coq.discourse.group}Forum}
+    - {{https://coq.zulipchat.com}Czat}
+    - {{https://stackoverflow.com/questions/tagged/coq}Stack Overflow}
+    - {{https://www.reddit.com/r/Coq/}Reddit}
+    - {{https://proofassistants.stackexchange.com/}Proof Assistants Stack Exchange} — kolejne miejsce, gdzie można zadawać
       pytania nie tylko dotyczące Coqa, ale także innych podobnych języków oraz
       teorii typów *)
 
@@ -402,7 +398,7 @@
     nabytej wiedzy do rozwiązania jakiegoś typowego problemu.
 
     Język Coq można pobrać z
-    #<a class='link' href='https://coq.inria.fr'>jego strony domowej</a>#.
+    {{https://coq.inria.fr}jego strony domowej}.
 
     Z tej samej strony można pobrać CoqIDE, darmowe IDE stworzone
     specjalnie dla języka Coq. Wprawdzie z Coqa można korzystać
@@ -411,7 +407,7 @@
     korzysta właśnie z CoqIDE.
 
     Gdyby ktoś miał problemy z CoqIDE, lekką alternatywą jest
-    #<a class='link' href='https://jscoq.github.io/scratchpad.html'>jsCoq</a>#,
+    {{https://jscoq.github.io/scratchpad.html}jsCoq},
     działający bezpośrednio w przeglądarce.
 
     Uwaga: kurs powstaje w czasie rzeczywistym, więc w niektórych miejscach

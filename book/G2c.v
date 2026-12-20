@@ -15,8 +15,7 @@ From Typonomikon Require Import D5.
 Module Complete.
 
 (* Pomysł na [Complete] wzięty
-    #<a class='link' href='http://comonad.com/reader/wp-content/uploads/2010/04/Finger-Trees.pdf'>
-    stąd</a>#. *)
+    {{http://comonad.com/reader/wp-content/uploads/2010/04/Finger-Trees.pdf}stąd}. *)
 
 Inductive Complete (A : Type) : Type :=
 | Empty : Complete A

@@ -1112,12 +1112,9 @@ End rotn_Function.
 
 (** **** Ćwiczenie *)
 
-(** Zainstaluj plugin
-    #<a class='link' href='https://github.com/mattam82/Coq-Equations'>Equations</a>#.
+(** Zainstaluj plugin {{https://github.com/mattam82/Coq-Equations}Equations}.
     Przeczytaj
-    #<a class='link'
-    href='https://raw.githubusercontent.com/mattam82/Coq-Equations/master/doc/equations_intro.v'>
-    tutorial</a>#.
+    {{https://raw.githubusercontent.com/mattam82/Coq-Equations/master/doc/equations_intro.v}tutorial}.
 
     Następnie znajdź jakiś swój dowód przez indukcję, który był skomplikowany
     i napisz prostszy dowód za pomocą komendy [Equations] i taktyki [funelim].

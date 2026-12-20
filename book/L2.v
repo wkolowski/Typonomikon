@@ -11,11 +11,11 @@
 
 (** Chyba właśnie zrozumiałem, o co chodzi z kontynuacjami.
     Przykład wzięty z
-    #<a class='link' href='https://legacy.cs.indiana.edu/~sabry/papers/yield.pdf'>
-    legacy.cs.indiana.edu/~sabry/papers/yield.pdf</a>#, sekcja 3.
+    {{https://legacy.cs.indiana.edu/~sabry/papers/yield.pdf}legacy.cs.indiana.edu/~sabry/papers/yield.pdf},
+    sekcja 3.
 
     Bonus:
-    #<a class='link' href='https://www.youtube.com/watch?v=-N4jf6rtyuw'>oświecająca muzyka</a>#,
+    {{https://www.youtube.com/watch?v=-N4jf6rtyuw}oświecająca muzyka},
     pomagająca w zrozumieniu przykładu. *)
 
 (** Przyjrzyjmy się paru przykładowym funkcjom na niepustych drzewach
@@ -494,12 +494,10 @@ Abort.
 
 (** Bardzo insajtowy filmik (i transkrypcjo-artykuł) o defunkcjonalizacji
     (i refunkcjonalizacji też):
-    - #<a class='link'
-          href='http://www.pathsensitive.com/2019/07/the-best-refactoring-youve-never-heard.html'>
-      Najlepszy refaktoring, o którym nigdy nie słyszałeś</a>#
-    - #<a class='link'
-          href='https://blog.sigplan.org/2019/12/30/defunctionalization-everybody-does-it-nobody-talks-about-it/'>
-      Defunkcjonalizacja - każdy to robi, ale nikt o tym nie mówi</a>#
+    - {{http://www.pathsensitive.com/2019/07/the-best-refactoring-youve-never-heard.html}
+      Najlepszy refaktoring, o którym nigdy nie słyszałeś}
+    - {{https://blog.sigplan.org/2019/12/30/defunctionalization-everybody-does-it-nobody-talks-about-it/}
+      Defunkcjonalizacja - każdy to robi, ale nikt o tym nie mówi}
 
     Ok, o co chodzi? *)
 
@@ -549,9 +547,7 @@ end.
 
 (** ** Defunkcjonalizacja silni (TODO) *)
 
-(** Wzięte
-    #<a class='link' href='https://ncatlab.org/nlab/show/defunctionalization'>
-    stąd</a>#. *)
+(** Wzięte {{https://ncatlab.org/nlab/show/defunctionalization}stąd}. *)
 
 Fixpoint fac (n : nat) : nat :=
 match n with

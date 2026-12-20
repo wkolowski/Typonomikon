@@ -1183,7 +1183,7 @@ Admitted.
 (** **** Ćwiczenie *)
 
 (** Udowodnij, że [2^0 + 2^1 + 2^2 + ... + 2^n = 2^(n + 1) - 1].
-    Zaimplementuj w tym celu celu funkcję [f], która oblicza lewą
+    Zaimplementuj w tym celu funkcję [f], która oblicza lewą
     stronę tego równania, a następnie pokaż, że [f n = 2^(n + 1) - 1]
     dla dowolnego [n : nat]. *)
 

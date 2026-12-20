@@ -2074,7 +2074,7 @@ Definition wut (x : Pos') : Prop :=
     (czyli [~ P x]).
 
     Parafrazując: [wut] to coś w stylu zbioru wszystkich [x : Pos'], które nie
-    należą same same do siebie. Paradoks Russella jak malowany! Wielka zła
+    należą same do siebie. Paradoks Russella jak malowany! Wielka zła
     autoreferencja czai się tuż za rogiem - ciekawe co by się stało, gdybyśmy
     rozważyli zdanie [wut (f wut)]... *)
 

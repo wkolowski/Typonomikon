@@ -737,7 +737,7 @@ Module GeneralCyclicStructures.
     approach here.
 
     Anyway, for more details see
-    #<a class='link' href='https://www.cs.gunma-u.ac.jp/~hamana/Papers/tfp06.pdf'>
-    Representing Cyclic Structures as Nested Data Types</a>#, section 4. *)
+    {{https://www.cs.gunma-u.ac.jp/~hamana/Papers/tfp06.pdf}
+    Representing Cyclic Structures as Nested Data Types}, section 4. *)
 
 End GeneralCyclicStructures.

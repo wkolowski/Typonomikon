@@ -564,9 +564,7 @@ Qed.
 
     Na samiuśki koniec koło ratunkowe: jeżeli pogubiłeś się w tych
     wszystkich nazwach, regułach, warunkach, etc., to tutaj jest
-    #<a class='link'
-        href='https://github.com/wkolowski/Typonomikon/blob/master/txt/ściągi/substrukturalne.md'>
-    ściąga</a>#. *)
+    {{https://github.com/wkolowski/Typonomikon/blob/master/txt/ściągi/substrukturalne.md}ściąga}. *)
 
 (** ** Logiki wielowartościowe *)
 

@@ -102,8 +102,7 @@ Defined.
 (** * Jerzy Krzak wrednym typem był (TODO) *)
 
 (** Wzięte
-    #<a class='link' href='https://personal.cis.strath.ac.uk/neil.ghani/papers/ghani-hosc09.pdf'>
-    stąd</a>#. *)
+    {{https://personal.cis.strath.ac.uk/neil.ghani/papers/ghani-hosc09.pdf}stąd}. *)
 
 Unset Positivity Checking.
 Inductive Bush (A : Type) : Type :=

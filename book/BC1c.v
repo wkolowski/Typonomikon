@@ -97,7 +97,7 @@ SearchPattern (_ + _ = _).
     mający po lewej dodawanie, a po prawej cokolwiek.
 
     Dokładny opis wszystkich komend znajdziesz
-    #<a class='link' href='https://coq.inria.fr/refman/coq-cmdindex.html'>tutaj</a>#. *)
+    {{https://coq.inria.fr/refman/coq-cmdindex.html}tutaj}. *)
 
 (** * Typy wbudowane (TODO) *)
 
@@ -313,8 +313,8 @@ Qed.
     trwają prace nad jego ucywilizowaniem, czego pierwsze efekty
     widać już od wersji 8.5. W chwilach desperacji uratować może
     cię jedynie dokumentacja:
-    - #<a class='link' href='https://coq.inria.fr/refman/coq-tacindex.html'>Indeks taktyk</a>#
-    - #<a class='link' href='https://coq.inria.fr/refman/proof-engine/ltac.html'>Ltac</a># *)
+    - {{https://coq.inria.fr/refman/coq-tacindex.html}Indeks taktyk}
+    - {{https://coq.inria.fr/refman/proof-engine/ltac.html}Ltac} *)
 
 Lemma negb_involutive' :
   forall b : bool, negb (negb b) = b.

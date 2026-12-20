@@ -259,9 +259,7 @@ TODO 3: Użyć nominalizmów do wytłumaczenia wiązania nazw zmiennych.
 *)
 (* end hide *)
 
-(** #<a class='link'
-        href='https://github.com/wkolowski/Typonomikon/blob/master/txt/ściągi/równość.md'>
-    Ściąga z równości</a>#. *)
+(** {{https://github.com/wkolowski/Typonomikon/blob/master/txt/ściągi/równość.md}Ściąga z równości}. *)
 
 (** ** Równość induktywna *)
 
@@ -630,14 +628,13 @@ Qed.
       musimy pokazać [P a]. Jeżeli mamy taki dowód w kontekście, możemy
       rozbić go na [a] i [P a] za pomocą taktyki [destruct]. *)
 
-(** #<a class='link'
-        href='https://github.com/wkolowski/Typonomikon/blob/master/txt/ściągi/logika.md'>
-    Ściąga z rachunku kwantyfikatorów</a># *)
+(** {{https://github.com/wkolowski/Typonomikon/blob/master/txt/ściągi/logika.md}
+    Ściąga z rachunku kwantyfikatorów} *)
 
 (** * Zadania (TODO) *)
 
 (** Rozwiąż wszystkie zadania jeszcze raz, ale tym razem bez używania komend
-    [Module]/[Section]/[Hypothesis] oraz z jak najkrótszymi dowodami
+    [Module], [Section] ani [Hypothesis], oraz z jak najkrótszymi dowodami.
 
     Inne zadania:
     - modelowanie różnych sytuacji za pomocą zdań i predykatów

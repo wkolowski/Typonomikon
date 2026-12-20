@@ -29,10 +29,8 @@
     zaawansowane rozumowania zupełnie automatycznie.
 
     W tym rozdziale poznamy podstawy języka [Ltac], który służy do tworzenia
-    własnych taktyk. Jego składnię przedstawiono i skrupulatnie opisano tu:
-    #<a class='link' href='https://coq.inria.fr/refman/proof-engine/ltac.html##syntax'>
-    https://coq.inria.fr/refman/proof-engine/ltac.html##syntax
-    </a>#
+    własnych taktyk. Jego składnię przedstawiono i skrupulatnie opisano
+    {{https://coq.inria.fr/refman/proof-engine/ltac.html#syntax}tu}.
 
     Choć przykład znaczy więcej niż 0x3E8 stron manuala i postaram się
     dokładnie zilustrować każdy istotny moim zdaniem konstrukt języka
@@ -999,7 +997,7 @@ Qed.
 (** Jeżeli chcemy dopasować term o nieznanej nam nazwie (lub term, którego
     podtermy mają nieznane nazwy) musimy użyć zmiennych unifikacyjnych.
     Wizualnie można rozpoznać je po tym, że ich nazwy zaczynają się od
-    znaku [?]. Zmienna unifkacyjna [?x] pasuje do dowolnego termu, a
+    znaku [?]. Zmienna unifikacyjna [?x] pasuje do dowolnego termu, a
     udane dopasowanie sprawia, że po prawej stronie strzałki [=>] możemy
     do dopasowanego termu odnosić się za pomocą nazwy [x].
 

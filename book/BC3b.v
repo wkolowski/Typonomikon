@@ -49,8 +49,7 @@ Defined.
 
 (** ** Równość a ścieżki *)
 
-(** #<a class='link' href='https://homotopytypetheory.org/2012/01/22/univalence-versus-extraction/'>
-    Uniwalencja versus ekstrakcja</a># *)
+(** {{https://homotopytypetheory.org/2012/01/22/univalence-versus-extraction/}Uniwalencja versus ekstrakcja} *)
 
 Module Path_is_eq.
 

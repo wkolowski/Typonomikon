@@ -16,7 +16,7 @@ Print nth.
         fix nth (A : Type) (n : nat) (l : list A) {struct l} :
         option A :=
           match l with
-          | [] => None
+          | [[]] => None
           | h :: t =>
             match n with
             | 0 => Some h

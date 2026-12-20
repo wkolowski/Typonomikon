@@ -197,7 +197,7 @@ Qed.
 (** Znajdź przykład relacji, która:
     - nie jest unikalna ani lewostronnie, ani prawostronnie
     - jest unikalna lewostronnie, ale nie prawostronnie
-    - jest unikalna prawostronnie, ale nie nie lewostronnie
+    - jest unikalna prawostronnie, ale nie lewostronnie
     - jest obustronnie unikalna *)
 
 (* begin hide *)
@@ -485,7 +485,7 @@ Proof. rel. Qed.
 (** Znajdź przykład relacji, która:
     - nie jest totalna ani lewostronnie, ani prawostronnie
     - jest totalna lewostronnie, ale nie prawostronnie
-    - jest totalna prawostronnie, ale nie nie lewostronnie
+    - jest totalna prawostronnie, ale nie lewostronnie
     - jest obustronnie totalna *)
 
 (** Bonusowe punkty za relację, która jest "naturalna", tzn. nie została

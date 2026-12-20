@@ -801,8 +801,8 @@ Twierdzenie to wygląda dość kryptycznie głównie ze względu na fakt, że
 <span class="comment">(*&nbsp;===&gt;&nbsp;rev&nbsp;=&nbsp;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fix&nbsp;rev&nbsp;(A&nbsp;:&nbsp;Type)&nbsp;(l&nbsp;:&nbsp;list&nbsp;A)&nbsp;{struct&nbsp;l}&nbsp;:&nbsp;list&nbsp;A&nbsp;:=<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;match&nbsp;l&nbsp;with<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;<span class="inlinecode"></span>&nbsp;=&gt;&nbsp;<span class="inlinecode"></span><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;h&nbsp;::&nbsp;t&nbsp;=&gt;&nbsp;rev&nbsp;A&nbsp;t&nbsp;++&nbsp;<span class="inlinecode"><span class="id" title="var">h</span></span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;<span class="inlinecode">[]</span>&nbsp;=&gt;&nbsp;<span class="inlinecode">[]</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;h&nbsp;::&nbsp;t&nbsp;=&gt;&nbsp;rev&nbsp;A&nbsp;t&nbsp;++&nbsp;<span class="inlinecode">[<span class="id" title="var">h</span>]</span><br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;forall&nbsp;A&nbsp;:&nbsp;Type,&nbsp;list&nbsp;A&nbsp;-&gt;&nbsp;list&nbsp;A&nbsp;*)</span><br/>
 
@@ -821,7 +821,7 @@ Oznaczmy szukaną złożoność przez T(n). Z przypadku gdy <span class="inlinec
 
     Pozostaje nam rozwiązać równanie. Jeżeli nie potrafisz tego zrobić,
     dla prostych równań pomocny może być
-    <a class='link' href='https://www.wolframalpha.com/'>WolframAlpha</a>.
+    <a href="https://www.wolframalpha.com/">WolframAlpha</a>.
     Rozwijając to równanie mamy T(n) = n + (n - 1) + (n - 2) + ... + 1, więc
     T jest rzędu O(n^2).
 
@@ -887,7 +887,7 @@ Funkcja <span class="inlinecode"><span class="id" title="var">rev_aux</span></sp
 
 <br/>
 <span class="id" title="keyword">Compute</span> <span class="id" title="var">rev_aux</span> [1; 2; 3; 4; 5] [].<br/>
-<span class="comment">(*&nbsp;===&gt;&nbsp;=&nbsp;<span class="inlinecode">5;</span> <span class="inlinecode">4;</span> <span class="inlinecode">3;</span> <span class="inlinecode">2;</span> <span class="inlinecode">1</span>&nbsp;:&nbsp;list&nbsp;nat&nbsp;*)</span><br/>
+<span class="comment">(*&nbsp;===&gt;&nbsp;=&nbsp;<span class="inlinecode">[5;</span> <span class="inlinecode">4;</span> <span class="inlinecode">3;</span> <span class="inlinecode">2;</span> <span class="inlinecode">1]</span>&nbsp;:&nbsp;list&nbsp;nat&nbsp;*)</span><br/>
 
 <br/>
 </div>
