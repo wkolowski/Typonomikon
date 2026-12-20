@@ -2,9 +2,13 @@
 
 pkgs.mkShell
 {
-  buildInputs = with pkgs;
+  inputsFrom =
   [
-    coq_8_20
+    (import ./default.nix { inherit pkgs; })
+  ];
+
+  packages = with pkgs;
+  [
     coqPackages_8_20.coqide
   ];
 
@@ -19,7 +23,7 @@ pkgs.mkShell
     echo ""
     echo -e "Typonomikon"
     echo ""
-    echo -e "''${GREEN}./build.sh''${RESET}     — Zbuduj wszystko"
-    echo -e "''${GREEN}coqide''${RESET}         — CoqIDE"
+    echo -e "''${GREEN}./build.sh''${RESET} — Zbuduj wszystko"
+    echo -e "''${GREEN}coqide''${RESET}     — CoqIDE"
   '';
 }

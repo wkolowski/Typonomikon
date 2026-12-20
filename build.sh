@@ -1,78 +1,82 @@
 #!/usr/bin/env bash
 
-set -e
+# Wywal się przy pierwszym błędzie.
+set -euo pipefail
+
+# Skrypt powinien działać niezaleźnie od folderu, z którego go uruchomiono.
+cd "$(dirname "$0")"
 
 # Zrób nowego makefile'a na wypadek, gdyby pojawiły się jakieś nowe pliki .v
-coq_makefile -R "." Typonomikon -arg "-async-proofs-cache force" -o makefile $(find . -name "*.v")
+shopt -s globstar
+coq_makefile -f _CoqProject -o makefile ./**/*.v
 
-# Skompiluj pliki .v - dzięki temu mamy pewność, że cały kod z książki działa poprawnie.
+# Skompiluj pliki .v
 make -j "${NIX_BUILD_CORES:-$(nproc)}"
 
-# Wywal makefile'a - po co ma zaśmiecać folder?
-rm makefile makefile.conf
+# Komenda budująca wspólna dla wersji HTML i PDF.
+# Opcje:
+# --files-from <(tac assets/chapters.txt)   — weź źródła z listy rozdziałów, w odwrotnej kolejności (bo coqdoc znowu odwraca...)
+# --no-lib-name --lib-subtitles             — ładniejszy format tytułu rozdziału
+# --parse-comments                          — wyświetlaj normalnie komentarze postaci (* ===> cośtam *)
+# --no-index                                — wywal indeks (czyli spis identyfikatorów, definicji, twierdzeń, etc.)
+# --toc --toc-depth 3                       — spis treści o głębokości 3
+# "$@"                                      — przekaż resztę argumentów, zachowując ich oryginalny podział
+build_coqdoc()
+{
+  coqdoc                                    \
+    --files-from <(tac assets/chapters.txt) \
+    --no-lib-name --lib-subtitles           \
+    --parse-comments                        \
+    --no-index                              \
+    --toc --toc-depth 3                     \
+    "$@"
+}
 
 # Zbuduj wersję HTML.
 
-mkdir -p docs/
+# Skasuj stare wyjście .html i utwórz folder od nowa.
+rm -rf docs/
+mkdir docs/
 
-# --files-from <(tac assets/chapters.txt) bierze listę plików źródłowych .v z pliku, w odwrotnej kolejności (którą coqdoc potem znowu odwraca...)
-# -d docs umieszcza pliki wyjściowe w folderze docs/
-# --html generuje wyjście w formacie HTML
-# --with-footer assets/footer.html dodaje stopkę, która jest pusta
-# --with-header assets/header.html dodaje nagłówek
-# --no-lib-name --lib-subtitles robi ładniejszy format tytułu dla każdego rozdziału
-# --parse-comments odpowiada za to, że komentarze postaci (* ===> cośtam *) normalnie się wyświetlają
-# --no-index pozbywa się indeksu (czyli spisu identyfikatorów, definicji, twierdzeń etc.)
-# --toc --toc-depth 3 robi spis treści o głębokości 3
-coqdoc --files-from <(tac assets/chapters.txt)            \
-       -d docs                                            \
-       --html                                             \
-       --with-header assets/header.html                   \
-       --with-footer assets/footer.html                   \
-       --no-lib-name                                      \
-       --lib-subtitles                                    \
-       --parse-comments                                   \
-       --no-index                                         \
-       --toc --toc-depth 3
+# Wygeneruj wersję HTML.
+# Opcje:
+# -d docs                          — umieść pliki wyjściowe w docs/
+# --html                           — wyjście w formacie HTML
+# --with-footer assets/footer.html — dodaj stopkę (która jest pusta)
+# --with-header assets/header.html — dodaj nagłówek (niepusty)
+build_coqdoc                       \
+  -d docs                          \
+  --html                           \
+  --with-header assets/header.html \
+  --with-footer assets/footer.html
 
-# Dodaj style CSS, pliki .js potrzebne nie pamiętam do czego, oraz okładkę.
-cp assets/*css assets/*js assets/*jpg assets/index.html docs/
+# Dodaj okładkę, style .css i pliki .js (potrzebne nie pamiętam do czego).
+cp assets/*.css assets/*.js assets/*.jpg assets/index.html docs/
 
 # Zbuduj wersję PDF.
 
+# Utwórz folder na output .tex i .pdf, jeśli go nie ma.
 mkdir -p tex/
 
-# coqdoc --files-from <(tac assets/chapters.txt) --latex -o tex/Książka.tex generuje pliki .tex i .sty z plików .v i umieszcza je w folderze tex/
-# --inputenc utf8 ustawia odpowiednie kodowanie
-# --no-lib-name --lib-subtitles robi ładniejszy format tytułu dla każdego rozdziału
-# --parse-comments odpowiada za to, że komentarze postaci (* ===> cośtam *) normalnie się wyświetlają
-# --no-index pozbywa się indeksu (czyli spisu identyfikatorów, definicji, twierdzeń etc.)
-# --toc --toc-depth 2 robi spis treści o głębokości 2
-# -p "\input{assets/preamble.tex}" dodaje preambułę z okładką i drobnymi poprawkami
-coqdoc --files-from <(tac assets/chapters.txt) \
-       --latex -o tex/Książka.tex              \
-       --inputenc utf8                         \
-       --no-lib-name --lib-subtitles           \
-       --parse-comments                        \
-       --no-index                              \
-       --toc --toc-depth 2                     \
-       -p "\input{assets/preamble.tex}"
+# Wygeneruj wersję TeX.
+# Opcje:
+# -o tex/Książka.tex               — umieść pliki wyjściowe w tex/
+# --latex                          — wyjście w formacie TeX
+# -p "\input{assets/preamble.tex}" — dodaj preambułę z okładką i różnymi poprawkami
+build_coqdoc                       \
+  -o tex/Książka.tex               \
+  --latex                          \
+  -p "\input{assets/preamble.tex}"
 
-# Skompiluj źródła .tex książki do PDF i umieść w tex/. Opcje:
-# -interaction=nonstopmode ustawia przetwarzanie w batch mode
-# -quiet wycisza spam
-latexmk tex/Książka.tex -pdf -outdir=tex/                 \
-        -interaction=nonstopmode                          \
-        -quiet
+# Skompiluj źródła .tex do PDF i umieść w tex/.
+latexmk tex/Książka.tex -outdir=tex/ -pdf -quiet
 
-# Zbuduj obrazki (nie występują w książce).
-dot txt/plany/plan.dot        -Tjpg -o txt/plany/plan.jpg
-dot txt/plany/chytryplan.dot  -Tjpg -o txt/plany/chytryplan.jpg
-dot txt/plany/logika.dot      -Tjpg -o txt/plany/logika.jpg
-dot txt/plany/rekursja.dot    -Tjpg -o txt/plany/rekursja.jpg
-dot txt/plany/indukcja.dot    -Tjpg -o txt/plany/indukcja.jpg
-
-dot txt/sugestie/rekordy.dot  -Tjpg -o txt/sugestie/rekordy.jpg
-dot txt/sugestie/rekordy2.dot -Tjpg -o txt/sugestie/rekordy2.jpg
-
-dot txt/ściągi/modalności.dot -Tjpg -o txt/ściągi/modalności.jpg
+# Zbuduj obrazki, których źródła się zmieniły.
+# Obrazki nie występują w książce.
+for src in txt/**/*.dot; do
+  dst="${src%.dot}.jpg"
+  if [[ "$src" -nt "$dst" ]]
+  then
+    dot "$src" -Tjpg -o "$dst"
+  fi
+done

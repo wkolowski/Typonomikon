@@ -16,7 +16,12 @@ tex/*.tex
 **.synctex.gz
 
 .coqdeps.d
+makefile
+makefile.conf
 .makefile.d
 
 .vscode
 .lia.cache
+
+result
+
