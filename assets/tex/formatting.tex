@@ -1,0 +1,41 @@
+\usepackage{textgreek}
+\usepackage{underscore}
+
+% Poprawna obsługa podkreślników w identyfikatorach. Nie wolno ich łamać.
+\renewcommand{\BreakableUnderscore}{\textunderscore}
+
+% Wyłącz ligatury w kodzie Coqa.
+\DisableLigatures{encoding=T1, family=tt*}
+
+% Napraw wyświetlanie unikodowych symboli matematycznych.
+\newcommand{\unicodeSqrt}[1]{\ensuremath{\sqrt{#1}}}
+\DeclareUnicodeCharacter{221A}{\unicodeSqrt}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{03BF}{\textomikron}
+
+% Kod Coqa czcionką o stałej szerokości
+\renewenvironment{coqdoccode}{\par\footnotesize\ttfamily}{\par}
+\AtBeginDocument{\shorthandoff{"}}
+
+\let\coqdoccst\texttt
+\let\coqdocind\texttt
+\let\coqdocconstr\texttt
+\let\coqdocmod\texttt
+\let\coqdocax\texttt
+
+% Proste apostrofy w identyfikatorach Coqa.
+\ExplSyntaxOn
+\RenewDocumentCommand{\coqdocvar}{m}
+{
+  \group_begin:
+  \tl_set:Nn \l_tmpa_tl {#1}
+  \tl_replace_all:Nnn \l_tmpa_tl {'} {\textquotesingle}
+  \texttt{\tl_use:N \l_tmpa_tl}
+  \group_end:
+}
+\ExplSyntaxOff
+
+% Ładne tyldy i strzałki w PDFie.
+\newcommand{\coqdash}{\raisebox{0.1ex}{-}}
+\newcommand{\coqtilde}{\raisebox{-0.5ex}{\textasciitilde}}

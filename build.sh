@@ -60,19 +60,22 @@ mkdir -p tex/
 
 # Wygeneruj wersję TeX.
 # Opcje:
-# -o tex/Książka.tex               — umieść pliki wyjściowe w tex/
+# -o tex/Typonomikon.tex           — umieść pliki wyjściowe w tex/
 # --latex                          — wyjście w formacie TeX
 # -p "\input{assets/preamble.tex}" — dodaj preambułę z okładką i różnymi poprawkami
 build_coqdoc                       \
-  -o tex/Książka.tex               \
+  -o tex/Typonomikon.tex           \
   --latex                          \
   -p "\input{assets/preamble.tex}"
 
+# Wyświetlaj normalny kod w ASCII, a nie symbole.
+sed -i -E -f assets/coqdoc-tex-ascii.sed tex/Typonomikon.tex
+
 # Napraw linki zawierające # w wygenerowanym pliku .tex
-sed -i -E 's/(\\url\{[^}#]*)#/\1\\#/g' tex/Książka.tex
+sed -i -E 's/(\\url\{[^}#]*)#/\1\\#/g' tex/Typonomikon.tex
 
 # Skompiluj źródła .tex do PDF i umieść w tex/.
-latexmk tex/Książka.tex -outdir=tex/ -pdf -quiet
+latexmk tex/Typonomikon.tex -outdir=tex/ -pdf -quiet
 
 # Zbuduj obrazki, których źródła się zmieniły.
 # Obrazki nie występują w książce.

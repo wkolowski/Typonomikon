@@ -528,7 +528,7 @@ Qed.
 (* end hide *)
 
 Lemma material_implication :
-  forall P Q : Prop, (P -> Q) <-> (~P \/ Q).
+  forall P Q : Prop, (P -> Q) <-> (~ P \/ Q).
 (* begin hide *)
 Proof.
   split; intros.
@@ -554,7 +554,7 @@ Qed.
 (* end hide *)
 
 Lemma excluded_middle :
-  forall P : Prop, P \/ ~P.
+  forall P : Prop, P \/ ~ P.
 (* begin hide *)
 Proof.
   apply classic.

@@ -1,0 +1,41 @@
+\usepackage{pdfpages}
+
+\definecolor{coverink}{HTML}{191333}
+\definecolor{coverpaper}{HTML}{E7E3FF}
+
+\newcommand{\covertitle}
+{
+  \resizebox{0.94\linewidth}{!}{\Large\textsc{Typonomikon}}%
+}
+
+\newcommand{\coverbutton}[2]
+{
+  \begingroup
+  \setlength{\fboxsep}{8pt}%
+  \href{#1}{%
+    \fcolorbox{coverink}{coverpaper}{%
+      \color{coverink}\hspace{9pt}\textsf{#2}\hspace{9pt}}}%
+  \endgroup
+}
+
+\newcommand{\coverpage}{%
+  \thispagestyle{empty}%
+  \noindent\vbox to 0.99\textheight{%
+    \centering\color{coverink}%
+    \vspace*{0.16\textheight}%
+    \covertitle\par
+    \vskip 28pt
+    {\Large\textsc{Plugawy twór Szalonego Polaka}\par}%
+    \vfill
+    \setlength{\fboxsep}{8pt}%
+    \coverbutton{https://wkolowski.github.io/Typonomikon}{Wersja przeglądarkowa}\par
+    \coverbutton{https://github.com/wkolowski/Typonomikon}{Repozytorium na GitHubie}\par
+    \vskip 24pt
+    {\normalsize Wersja: po liftingu, tylko kontentu brak\par}%
+  }%
+}
+
+\AddToHook{begindocument/end}{%
+  \includepdf[noautoscale,height=\paperheight,
+    pagecommand={\coverpage}]{assets/index-bg.jpg}%
+}

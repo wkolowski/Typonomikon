@@ -1,68 +1,50 @@
 \usepackage[greek, polish]{babel}
-\usepackage{textgreek}
-\usepackage{pdfpages}
+\usepackage{microtype}
+\usepackage{xcolor}
 
-% Poprawna obsługa podkreślników w identyfikatorach. Nie wolno ich łamać.
-\usepackage{underscore}
-\renewcommand{\BreakableUnderscore}{\textunderscore}
+% Metadane.
+\hypersetup
+{
+  pdftitle={Typonomikon},
+  pdfauthor={Wojciech Kołowski},
+  pdflang={pl-PL},
+  pdfdisplaydoctitle=true,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=0
+}
 
 % Format A4.
-\usepackage[a4paper,textwidth=6.5in,vmargin=1in]{geometry}
+\usepackage
+[
+  a4paper,
+  textwidth=6.5in,
+  vmargin=1in,
+  headheight=16pt,
+  headsep=12pt
+]{geometry}
 
-% Napraw wyświetlanie unikodowych symboli matematycznych.
-\newcommand{\unicodeSqrt}[1]{\ensuremath{\sqrt{#1}}}
-\DeclareUnicodeCharacter{221A}{\unicodeSqrt}
-\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
-\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
-\DeclareUnicodeCharacter{03BF}{\textomikron}
-
-% Źródłowe ~ zawsze wyświetlaj jako ~, nigdy jako TeXową negację.
-\let\lnot\sim
+% Unikanie "wdów i sierot" (kto wymyśla te nazwy?).
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
 
 % Napraw zakładki w panelu bocznym.
 \pdfstringdefDisableCommands
 {
   \def\coqdocvar#1{}
-  \def\forall{∀}
-  \def\exists{∃}
-  \def\le{≤}
-  \def\lnot{\textasciitilde}
-  \def\rightarrow{→}
-  \def\times{×}
+  \def\coqdash{-}
+  \def\coqtilde{\textasciitilde}
 }
 
-% Zapewnij przynajmniej jedną spację po numerze w spisie treści.
-\renewcommand{\numberline}[1]{#1\enspace}
+% Spis treści, nawigacja, etc.
+\input{assets/tex/navigation.tex}
 
-% Kod Coqa czcionką o stałej szerokości
-\renewenvironment{coqdoccode}{\par\footnotesize\ttfamily}{\par}
-\AtBeginDocument{\shorthandoff{"}}
+% Formatowanie kodu w Coqu.
+\input{assets/tex/formatting.tex}
 
-\let\coqdocvar\texttt
-\let\coqdoccst\texttt
-\let\coqdocind\texttt
-\let\coqdocconstr\texttt
-\let\coqdocmod\texttt
-\let\coqdocax\texttt
-
-% Kolorowanie składni.
-\input{assets/syntax-highlighting.tex}
-
-% Tytuł, autor, wersja.
-\title{\Huge\textbf{Typonomikon}}
-\author{\Huge\textbf{Bezzębna Ryba}}
-\date
-{
-  Wersja: wciąż uboga, ale jakby mniej \\
-  Data: 8 listopada 2016 -- teraz
-}
+% Kolorowanie składni kodu w Coqu.
+\input{assets/tex/syntax-highlighting.tex}
 
 % Okładka.
-\AddToHook{begindocument/end}
-{
-  \includepdf[noautoscale,height=\paperheight,pagecommand=
-  {
-    \renewenvironment{titlepage}{}{}
-    \maketitle
-  }]{assets/index-bg.jpg}
-}
+\input{assets/tex/cover.tex}

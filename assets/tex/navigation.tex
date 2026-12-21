@@ -1,0 +1,81 @@
+% Po lewej nazwa rozdziału, po prawej numer strony, pod spodem cienka kreska.
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\makeatletter
+
+% Z nagłówka na początek rozdziału.
+\renewcommand{\chaptermark}[1]{%
+  \global\let\chaptertarget\@currentHref
+  \markboth{\protect\hyperlink{\chaptertarget}{#1}}{}%
+}
+
+% Kotwice przy rozdziałach w spisie treści.
+\AddToHook{begindocument/end}{%
+  \let\oldcontentsline\contentsline
+  \renewcommand{\contentsline}[4]{%
+    \def\entrytarget{#4}%
+    \oldcontentsline{#1}{#2}{#3}{#4}%
+  }%
+}
+
+\let\oldchapterentry\l@chapter
+\renewcommand{\l@chapter}[2]{%
+  \oldchapterentry{%
+    \Hy@raisedlink{\hypertarget{toc.\entrytarget}{}}%
+    #1%
+  }{#2}%
+}
+
+\renewcommand{\sectionmark}[1]{%
+  \markright{\protect\hyperlink{\@currentHref}{#1}}%
+}
+
+\newsavebox{\chapterheader}
+
+\fancyhead[L]{%
+  \normalfont\footnotesize
+  \let\ttfamily\rmfamily
+  \let\ttdefault\rmdefault
+  \let\coqdoccst\textnormal
+  \let\texttt\textnormal
+  \sbox{\chapterheader}{\nouppercase{\leftmark\qquad\rightmark}}%
+  \nouppercase{\leftmark}%
+  \hfill
+  \ifdim\wd\chapterheader<0.92\headwidth
+    \nouppercase{\rightmark}%
+  \fi
+  \makebox[4em][r]{\thepage}%
+}
+
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Spis treści tylko po lewej stronie nagłówka.
+\renewcommand{\tableofcontents}{%
+  \chapter*{\hypertarget{ty:toc}{\contentsname}}%
+  \markboth{\protect\hyperlink{ty:toc}{\contentsname}}{}%
+  \@starttoc{toc}%
+}
+
+% Tytuły rozdziałów normalną czcionką, również w spisie treści.
+\renewcommand{\coqlibrary}[3]{%
+  \cleardoublepage
+  \phantomsection
+  \hypertarget{coq:#1}{\chapter{#2#3}}%
+}
+
+% Usuń napis „Rozdział N” i zmniejsz odstępy.
+\renewcommand{\@makechapterhead}[1]{%
+  \vspace*{10pt}%
+  {\parindent\z@\raggedright\normalfont
+   \interlinepenalty\@M
+   \LARGE\bfseries \hyperlink{toc.\@currentHref}{\thechapter\quad #1}\par\nobreak
+   \vskip 20pt}%
+}
+
+% Zapewnij przynajmniej jedną spację po numerze w spisie treści.
+\renewcommand{\numberline}[1]{#1\enspace}
+
+\makeatother

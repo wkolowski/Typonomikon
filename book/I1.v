@@ -1771,19 +1771,19 @@ Proof. intros. assert (P /\ Q). my_tauto. my_tauto. Qed.
 Lemma uncurry : (P -> Q -> R) -> (P /\ Q -> R).
 Proof. my_tauto. Qed.
 
-Lemma deMorgan_1 : ~(P \/ Q) <-> ~P /\ ~Q.
+Lemma deMorgan_1 : ~ (P \/ Q) <-> ~ P /\ ~ Q.
 Proof. my_tauto. Qed.
 
-Lemma deMorgan_2 : ~P \/ ~Q -> ~(P /\ Q).
+Lemma deMorgan_2 : ~ P \/ ~ Q -> ~ (P /\ Q).
 Proof. my_tauto. Qed.
 
-Lemma noncontradiction' : ~(P /\ ~P).
+Lemma noncontradiction' : ~ (P /\ ~ P).
 Proof. my_tauto. Qed.
 
-Lemma noncontradiction_v2 : ~(P <-> ~P).
+Lemma noncontradiction_v2 : ~ (P <-> ~ P).
 Proof. my_tauto. Qed.
 
-Lemma em_irrefutable : ~~(P \/ ~P).
+Lemma em_irrefutable : ~ ~ (P \/ ~ P).
 Proof. my_tauto. Qed.
 
 Lemma and_False_r : P /\ False <-> False.
@@ -1801,16 +1801,16 @@ Proof. my_tauto. Qed.
 Lemma or_imp_and : (P \/ Q -> R) <-> (P -> R) /\ (Q -> R).
 Proof. my_tauto. Qed.
 
-Lemma and_not_imp : P /\ ~Q -> ~(P -> Q).
+Lemma and_not_imp : P /\ ~ Q -> ~ (P -> Q).
 Proof. my_tauto. Qed.
 
-Lemma or_not_imp : ~P \/ Q -> (P -> Q).
+Lemma or_not_imp : ~ P \/ Q -> (P -> Q).
 Proof. my_tauto. Qed.
 
-Lemma contraposition : (P -> Q) -> (~Q -> ~P).
+Lemma contraposition : (P -> Q) -> (~ Q -> ~ P).
 Proof. my_tauto. Qed.
 
-Lemma absurd : ~P -> P -> Q.
+Lemma absurd : ~ P -> P -> Q.
 Proof. my_tauto. Qed.
 
 Lemma impl_and : (P -> Q /\ R) -> ((P -> Q) /\ (P -> R)).

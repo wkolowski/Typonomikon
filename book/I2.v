@@ -460,11 +460,11 @@ Lemma search_4 :
 Proof. search. Qed.
 
 Lemma search_5 :
-  D -> ~A \/ ((~B \/ (I -> I) \/ (J -> J)) \/ (D \/ (~D -> ~~D) \/ B \/ B)).
+  D -> ~ A \/ ((~ B \/ (I -> I) \/ (J -> J)) \/ (D \/ (~ D -> ~ ~ D) \/ B \/ B)).
 Proof. search. Qed.
 
 Lemma search_6 :
-  C -> (~~C /\ ~~~C) \/ ((C /\ ~C) \/ (~C /\ C) \/ (C -> C) \/ (C \/ ~C)).
+  C -> (~ ~ C /\ ~ ~ ~ C) \/ ((C /\ ~ C) \/ (~ C /\ C) \/ (C -> C) \/ (C \/ ~ C)).
 Proof. search. Qed.
 
 End search.
